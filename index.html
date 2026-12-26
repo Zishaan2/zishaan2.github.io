@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zishaan, Motion Designer &amp; Video Editor</title>
+<!-- What apps show when the link is shared. The picture is made with tools/share-picture.mjs; addresses must be complete -->
+<meta name="description" content="I cut films, animate ideas and make ads people don’t skip.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zishaan2.github.io/">
+<meta property="og:site_name" content="Zishaan">
+<meta property="og:title" content="Zishaan, Motion Designer &amp; Video Editor">
+<meta property="og:description" content="I cut films, animate ideas and make ads people don’t skip.">
+<meta property="og:image" content="https://zishaan2.github.io/media/share-picture.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zishaan, Motion Designer &amp; Video Editor, with a small Spider-Man wearing headphones">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+
+<script>
+
+/* ────────────────────────────────────────────────
+   EDIT THIS. Everything on the page reads from here.
+   Put files in the media/ folder next to this page.
+   ──────────────────────────────────────────────── */
+const SITE = {
+  name:  "Zishaan",
+  role:  "Motion Designer\u00a0& Video Editor.",   // shown in bold, the & light
+  about: "I cut films, animate ideas and make ads people don’t\u00a0skip.",
+  email: "hello@example.com",
+  instagram: "zish.etc",   // username only, no @. Leave empty to hide it in the Contact menu
+  linkedin: "zishaan2",   // the part after linkedin.com/in/ in your profile link. Leave empty to hide it
+  linkedinName: "zishaan",   // the name shown under LinkedIn in the menu
+
+  // TV channels. src needs a direct video file (H.264 .mp4), not a YouTube link.
+  // Leave src empty to show the built-in demo animation.
+  channels: [
+    { label: "Reel 1", title: "Reel 1", src: "media/musafir-club-promo.mp4", poster: "media/musafir-club-promo.jpg", fps: 30, demo: "shapes" },
+    { label: "Reel 2", title: "Reel 2", src: "", poster: "", fps: 24, demo: "torus"  },
+  ],
+
+  // Music for the character with headphones. volume: 0 to 1.
+  // hint: the speech bubble takes turns between these lines. His moves are timed to this song, so another song needs new timing.
+  tape: { hint: ["Headphones on?", "Spidey jam"], src: "media/sun-kissed-skin.mp3", volume: 0.6 },
+
+  // Brands on my timeline. logo: a file in media/ with a see-through background (SVG, WebP or PNG); it is shown in one dark colour.
+  // size: makes a logo a little smaller (.8) or bigger (1.1) so that all look equal. url is optional. The clip colours take turns.
+  // placeholder: true = only visible on your own computer, never online. The whole section stays hidden online until there is a real brand.
+  brands: [
+    { name: "Fuaark", logo: "media/logo-fuaark.webp", size: .84, url: "" },
+    { name: "Bloomastra", logo: "media/logo-bloomastra.webp", size: 1, url: "" },
+    { name: "Signature", logo: "media/logo-signature.webp", size: .92, url: "" },
+  ],
+
+  // image, video and url are optional. video: an .mp4 in media/, opens in a player on this page. url: a link to another page.
+  work: [
+    { title: "Podcast Style", kind: "Motion Graphics", image: "media/talking-head.jpg", video: "media/talking-head.mp4", url: "" },
+    { title: "Scribbld", kind: "Concept AD", image: "media/scribbld-ad.jpg", video: "media/scribbld-ad.mp4", url: "" },
+    { title: "Fuaark", kind: "Brand Promo", image: "media/fuaark.jpg", video: "media/fuaark.mp4", url: "" },
+    { title: "Project four",  kind: "Social cutdown", image: "", url: "" },
+  ],
+};
+</script>
+
+<style>
+:root{--display:"Dela Gothic One",Impact,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--osd:"VT323",ui-monospace,Consolas,monospace;--pad:20px;--wide:1220px}   /* --pad: left and right margin of the page, --wide: the content is never wider */
+@media(min-width:701px){:root{--pad:clamp(62px,8.8vw,132px)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);font:400 17px/1.5 var(--body);overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+
+/* ── Top bar. Class names start with tb- ── */
+html,body{overflow-x:clip}
+.reel .reelnote{padding-top:calc(var(--lift) + 12px)}
+.skills{scroll-margin-top:130px}
+main{padding-top:82px}
+.tb-bar{--edge:16px;--h:66px;position:fixed;z-index:22;top:var(--edge);left:var(--edge);right:var(--edge);height:var(--h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-radius:999px;font-weight:600;font-size:16px}
+.tb-bar,.tb-menu{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(30,22,41,.16)}
+.tb-bar a,.tb-menu a{text-decoration:none}
+.tb-id{justify-self:start;display:flex;align-items:center;font:400 21px/1 var(--display);letter-spacing:-.02em}
+.tb-links{display:flex;gap:clamp(18px,2.4vw,32px)}
+.tb-links a{padding:6px 0}
+.tb-links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.tb-end{justify-self:end}
+.tb-bar button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tb-cta{display:flex;align-items:center;gap:12px;height:46px;padding:0 11px 0 20px;border-radius:99px;font-weight:600}
+.tb-cta i{width:24px;height:24px;border-radius:50%;color:var(--ink);display:grid;place-items:center;transition:transform .25s}
+.tb-cta svg{width:12px}
+.tb-cta[aria-expanded=true] i{transform:rotate(180deg)}
+.tb-burger{display:none;width:44px;height:44px;border-radius:50%;padding:0;background:var(--yellow);place-content:center;gap:4.5px}
+.tb-burger b{display:block;width:18px;height:2px;border-radius:2px;transition:transform .25s,opacity .15s}
+.tb-burger[aria-expanded=true] b:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.tb-burger[aria-expanded=true] b:nth-child(2){opacity:0}
+.tb-burger[aria-expanded=true] b:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.tb-menu{position:fixed;z-index:21;top:92px;width:320px;max-height:calc(100dvh - 104px);overflow:auto;padding:10px;border-radius:28px;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.tb-menu.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.tb-row{display:flex;align-items:center;gap:14px;padding:10px;border-radius:20px;line-height:1.3}
+.tb-row:hover{background:rgba(30,22,41,.08)}
+.tb-row svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%}
+.tb-row b{display:block;font-weight:600}
+.tb-row span{min-width:0}
+.tb-row small{display:block;font-size:14px;overflow-wrap:anywhere}
+.tb-small{display:none}
+@media(max-width:700px){
+  .tb-bar{--edge:10px;--h:58px;padding:0 6px 0 14px;grid-template-columns:1fr auto}
+  .tb-links,.tb-cta{display:none}
+  .tb-burger{display:grid}
+  .tb-id{font-size:19px;gap:9px}
+  .tb-menu{top:76px;left:10px;right:10px;width:auto;max-height:calc(100dvh - 88px)}
+  .tb-small{display:block;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(30,22,41,.16)}
+  .tb-small a{display:block;padding:9px 12px;font:400 24px/1.2 var(--display);letter-spacing:-.02em}
+}
+.hero h1{overflow-wrap:anywhere}
+/* Speech bubble of the character */
+.hint{position:absolute;padding:.4em .9em;border:2.5px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);font:600 clamp(13px,1.15vw,16px)/1.3 var(--body);white-space:nowrap;transform:rotate(-3deg);transform-origin:100% 100%}
+.hint::after{content:"";position:absolute;right:12px;top:calc(100% - 1px);width:20px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -1 20 15'%3E%3Cpath d='M2-1V1.250L16.500 12 18 1.250V-1Z' fill='%23f2ecde'/%3E%3Cpath d='M2 1.250 16.500 12 18 1.250' fill='none' stroke='%2312110e' stroke-width='2.500' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* ── TV ── */
+.reel{color:var(--paper)}
+.tvwrap{container-type:inline-size;width:100%;max-width:min(860px,calc((100svh - 100px)/1.04));margin:clamp(20px,4vh,44px) auto 0;position:relative}
+.screen{display:block;position:relative;width:100%;aspect-ratio:4/3;padding:0;border:0;cursor:pointer;overflow:hidden;border-radius:9%/11%;background:radial-gradient(circle at 50% 42%,#2b2b35,#0b0a10 78%)}
+.picture{position:absolute;inset:0;display:flex;flex-direction:column;background:#000;visibility:hidden}
+.picture.on{visibility:visible;animation:tv-on .65s ease-out both}
+.picture.off{visibility:visible;animation:tv-off .5s ease-in both}
+@keyframes tv-on{0%{transform:scale(.02,.005);filter:brightness(12)}35%{transform:scale(1,.006);filter:brightness(9)}75%{transform:scale(1,1.04);filter:brightness(1.8)}100%{transform:none;filter:none}}
+@keyframes tv-off{0%{transform:none}45%{transform:scale(1,.006);filter:brightness(9)}85%{transform:scale(.006);filter:brightness(14);opacity:1}100%{transform:scale(0);opacity:0}}
+.picture video,.picture .demo{display:block;width:100%;aspect-ratio:16/9;min-height:0;object-fit:contain;background:#000}
+.noise{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
+.noise.show{opacity:1}
+.osd{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6%;position:relative;z-index:1;font:400 max(14px,2.3cqw)/1 var(--osd);color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.osd b{font-weight:400;color:var(--yellow)}
+.bar{flex:1;max-width:45%;height:max(4px,.6cqw);background:rgba(255,255,255,.2)}
+.bar i{display:block;height:100%;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
+.glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(70% 50% at 22% 4%,rgba(255,255,255,.2),transparent 70%),repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.2) 2px 3px);box-shadow:inset 0 0 7cqw rgba(0,0,0,.8)}
+.screen:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;background:#000}
+.screen:fullscreen .picture{justify-content:center}
+.screen:fullscreen video,.screen:fullscreen .demo{height:100%;aspect-ratio:auto}
+.screen:fullscreen .osd,.screen:fullscreen .glass{display:none}
+.chs button{display:flex;align-items:center;gap:.8em;border:0;background:none;color:var(--paper);cursor:pointer;font-weight:600;text-align:left}
+.chs button::before{content:"";width:.6em;height:.6em;border-radius:50%;background:#64527f;flex:none}
+.chs button:hover{background:rgba(255,255,255,.1)}
+.chs [aria-pressed=true]::before{background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+.key{width:max(36px,5cqw);height:max(36px,5cqw);border:0;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:linear-gradient(#fff,#c9d3da);transition:transform .08s,box-shadow .08s}
+.key:active{transform:translateY(3px);box-shadow:none}
+.key[aria-pressed=true]{background:linear-gradient(#ffdc6b,var(--yellow));transform:translateY(2px)}
+.key:disabled{opacity:.4;cursor:not-allowed}
+.key svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+:root{--rh:clamp(34px,5vw,72px)}
+.reel h2{font-size:var(--rh)}
+.reelnote{margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between}
+.reelnote p{max-width:25em}
+.v-body{position:relative}
+.v-bez{background:#120d18;box-shadow:inset 0 .5cqw 1.2cqw #000,0 .2cqw 0 rgba(255,255,255,.4)}
+.v-pill{display:flex!important;gap:0!important;flex:none!important;padding:3px;border-radius:99px}
+.v-pill button{min-height:0;height:max(34px,4.6cqw);padding:0 max(12px,1.7cqw)!important;border-radius:99px!important;font-size:max(13px,1.8cqw);white-space:nowrap}
+.v-pill button::before{display:none}
+.v-body .key svg{width:50%}
+.vA{padding:3.4cqw 4.2cqw 0;border-radius:5cqw 5cqw 3.4cqw 3.4cqw;box-shadow:inset 0 -.8cqw 0 rgba(90,10,0,.28),inset 0 .25cqw 0 rgba(255,255,255,.3),0 4cqw 6cqw -2cqw rgba(0,0,0,.6)}
+.vA .v-bez{padding:2.2cqw;border-radius:4.2cqw}
+.v-row{display:flex;align-items:center;gap:1.8cqw;height:11cqw;padding-bottom:.8cqw}
+.v-name{font:400 max(18px,2.7cqw)/1 var(--display);letter-spacing:-.02em;color:var(--paper)}
+.vA .v-pill,.vA .chs{background:rgba(70,8,0,.32);box-shadow:inset 0 .2cqw .5cqw rgba(60,5,0,.4)}
+.v-ticks{flex:1;height:3.2cqw;background:repeating-linear-gradient(90deg,rgba(80,10,0,.42) 0 max(2px,.35cqw),transparent 0 1.5cqw)}
+.vA .key{border-radius:1.4cqw;box-shadow:0 3px 0 rgba(90,10,0,.5)}
+.vA #power{border-radius:50%}
+.v-led{width:max(8px,1.1cqw);aspect-ratio:1;border-radius:50%;background:var(--yellow);box-shadow:0 0 1.4cqw var(--yellow)}
+.vA-neck,.vA-foot{display:block;margin:0 auto}
+.vA-neck{width:28cqw;height:4.4cqw;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.vA-foot{width:54cqw;height:3cqw;border-radius:1.4cqw 1.4cqw .8cqw .8cqw}
+@container (max-width:500px){
+  .vA{padding:4cqw 4cqw 0;border-radius:7cqw 7cqw 5cqw 5cqw}
+  .vA .v-bez{border-radius:6cqw;padding:2.6cqw}
+  .v-row{height:19cqw;gap:2.4cqw;padding-bottom:1cqw}
+  .v-name,.vA .v-led{display:none}
+  .v-ticks{height:5cqw;background:repeating-linear-gradient(90deg,rgba(80,10,0,.42) 0 2px,transparent 0 7px)}
+  .vA .key{border-radius:10px}
+}
+
+/* ── SUPER POWERS (skills) ── */
+/* --t is the height of the whole area. Icons and screen lines fade in over its top part (--up) and out over its bottom part (--down) */
+/* PINNED: --s is the one measure. Letters, cards, icons, glow and height are all sized from it, so the section scales as one piece.
+   73.9vw keeps the title at 84% of the screen width on phones and tablets; the other part keeps it inside the height of a laptop screen */
+.reel,.skills{--s:min(73.9vw,clamp(396px,94.6svh,1040px));--t:calc(var(--s)/1.1);--up:calc(var(--t)*.25);--down:calc(var(--t)*.27)}
+.reel{padding-bottom:calc(var(--up) + 10px)}
+.skills{padding-bottom:var(--down)}
+.sp-panel{position:relative;isolation:isolate;--h:calc(var(--t)*.48);height:var(--h);font:600 16px/1.2 var(--body);display:grid;place-items:center}
+.sp-wall,.sp-panel::before,.sp-panel::after{pointer-events:none;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.1) 4%,rgba(0,0,0,.45) 10%,rgba(0,0,0,.85) 16%,#000 22%,#000 72%,rgba(0,0,0,.75) 80%,rgba(0,0,0,.3) 88%,rgba(0,0,0,.08) 94%,transparent 98%);mask:linear-gradient(transparent,rgba(0,0,0,.1) 4%,rgba(0,0,0,.45) 10%,rgba(0,0,0,.85) 16%,#000 22%,#000 72%,rgba(0,0,0,.75) 80%,rgba(0,0,0,.3) 88%,rgba(0,0,0,.08) 94%,transparent 98%)}
+.sp-wall{position:absolute;inset:calc(var(--up)*-1) 0 auto;width:100%;height:calc(100% + var(--up) + var(--down));z-index:-2}
+/* Dark wash over the icon wall, strongest behind the title */
+.sp-panel::before{content:"";position:absolute;inset:calc(var(--up)*-1) 0 calc(var(--down)*-1);z-index:-1}
+/* CRT: soft, slightly blurred scan lines over everything, plus darker corners */
+.sp-panel::after{content:"";position:absolute;inset:calc(var(--up)*-1) 0 calc(var(--down)*-1);pointer-events:none;filter:blur(.5px)}
+.sp-stage{position:relative;filter:blur(.3px);width:var(--s);container-type:inline-size}
+/* Soft haze behind the letters: a wide warm glow, then a dark one hugging the two rows */
+.sp-stage::before,.sp-stage::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.sp-stage::before{inset:3% 3%;border-radius:40%;filter:blur(4.5cqw)}
+.sp-stage::after{inset:12% 8%;border-radius:30%;filter:blur(2.6cqw)}
+.sp-pill{position:absolute;translate:-50% -50%;padding:.5em 1.15em;border-radius:99px;white-space:nowrap;animation:sp-float 3.6s calc(var(--i)*-1.7s) ease-in-out infinite alternate}
+@keyframes sp-float{from{transform:translateY(-3.4px) rotate(-.8deg)}to{transform:translateY(3.4px) rotate(.8deg)}}
+.resting .sp-pill{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .sp-pill{animation:none}
+}
+
+/* ── Work and contact ── */
+.work{padding:clamp(70px,11vh,130px) var(--pad)}
+.work h2,.contact h2{font-size:clamp(34px,5vw,72px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.4vw,36px);margin-top:44px}
+.tile{text-decoration:none}
+.tile .img{aspect-ratio:16/10;overflow:hidden;background:var(--c1);position:relative}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .img::after{content:"";position:absolute;width:56%;aspect-ratio:1;border-radius:var(--r);background:var(--c2);left:var(--x);top:var(--y);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile .img.has::after{all:unset;position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(242,236,222,.3);pointer-events:none}   /* thin light edge, so dark covers look as large as light ones */
+.tile:hover .img:not(.has)::after{transform:translate(-14%,-10%) rotate(20deg)}
+.tile h3{font-size:21px;font-weight:600;line-height:1.3}
+.contact{background:var(--yellow);padding:clamp(48px,8vh,76px) var(--pad) 52px}
+.contact a{display:inline-block;font-weight:600;text-underline-offset:6px;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+
+/* ── Character with headphones ── */
+/* Two levels between 0 and 1 that fade, so nothing ever snaps: --air = headphones floating above his head, --jam = how much he dances */
+@property --air{syntax:"<number>";inherits:true;initial-value:1}
+@property --jam{syntax:"<number>";inherits:true;initial-value:0}
+.guy{--air:1;--jam:0}
+.guy[aria-pressed=true]{--air:0}
+.guy.dancing{--jam:1}
+.guy{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.guy>svg{display:block;width:100%;overflow:visible}
+.corner{position:fixed;z-index:20;right:clamp(14px,3vw,52px);bottom:clamp(12px,1.7vw,26px);width:clamp(96px,9.6vw,140px);transition:transform .35s cubic-bezier(.5,0,.3,1),--air .4s ease-out,--jam .6s ease-in-out}
+.guy .hint{right:89%;top:34%;scale:.8;pointer-events:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.guy .hint.swap{opacity:0}
+.guy[aria-pressed=true] .hint{opacity:0;transform:rotate(8deg) scale(.4)}
+.g-phones{transform:translateY(-106px);transition:transform .48s cubic-bezier(.55,0,.3,1.2)}
+.g-float{animation:g-float 1.7s ease-in-out infinite alternate}
+.guy:hover .g-phones{transform:translateY(-94px)}
+.guy[aria-pressed=true] .g-phones{transform:none}
+.g-head{transform-origin:0 85px}   /* Jamming: one loop is two beats of the music, 100 beats a minute */
+.playing .g-top,.playing .g-head,.playing .g-arm,.playing .g-leg{animation:g-jam 1.2s -0.96s ease-in-out infinite}
+.g-top{transform-origin:0 165px}
+.g-arm{transform-origin:36px 106px}
+.g-leg{transform-origin:8px 214px}
+.playing .g-head{animation-name:g-nod}
+.playing .g-arm.r{animation-name:g-pump}
+.playing .g-arm.l{animation-name:g-pump;animation-delay:-0.36s}
+.playing .g-leg.r{animation:g-tap 0.6s -0.36s ease-in-out infinite}
+.playing .g-leg.l{animation:none}
+@keyframes g-jam{0%,50%,100%{transform:translate(0px,calc(var(--jam)*7px)) rotate(0deg)}25%{transform:translate(calc(var(--jam)*-5px),0px) rotate(calc(var(--jam)*-5deg))}75%{transform:translate(calc(var(--jam)*5px),0px) rotate(calc(var(--jam)*5deg))}}
+@keyframes g-pump{0%,100%{transform:rotate(calc(var(--jam)*-8deg))}25%{transform:rotate(calc(var(--jam)*-62deg))}50%{transform:rotate(calc(var(--jam)*-20deg))}75%{transform:rotate(calc(var(--jam)*-4deg))}}
+@keyframes g-tap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(calc(var(--jam)*-9deg))}}
+/* Music notes: all rise from one spot above his head, just left of the middle, sway a little and fade away */
+.g-note{opacity:0}
+.playing .g-note{animation:g-note 2.4s linear infinite}
+.playing .n1{animation-name:g-note-r;animation-delay:0.6s}
+.playing .n2{animation-delay:1.2s}
+.playing .n3{animation-name:g-note-r;animation-delay:1.8s}
+@keyframes g-note{0%{opacity:0;transform:scale(.3)}12%{opacity:var(--jam);transform:translate(-5px,-22px) rotate(-12deg)}40%{transform:translate(-20px,-72px) rotate(8deg)}60%{opacity:var(--jam)}70%{transform:translate(-14px,-124px) rotate(-8deg)}100%{opacity:0;transform:translate(-34px,-178px) rotate(6deg)}}
+@keyframes g-note-r{0%{opacity:0;transform:scale(.3)}12%{opacity:var(--jam);transform:translate(5px,-22px) rotate(12deg)}40%{transform:translate(12px,-72px) rotate(-8deg)}60%{opacity:var(--jam)}70%{transform:translate(4px,-124px) rotate(8deg)}100%{opacity:0;transform:translate(10px,-178px) rotate(-6deg)}}
+@keyframes g-float{from{transform:translateY(calc(var(--air)*5px)) rotate(calc(var(--air)*-1.5deg))}to{transform:translateY(calc(var(--air)*-5px)) rotate(calc(var(--air)*1.5deg))}}
+@keyframes g-nod{0%,50%,100%{transform:translateY(calc(var(--jam)*5px)) rotate(0deg)}25%{transform:translateY(0px) rotate(calc(var(--jam)*-6deg))}75%{transform:translateY(0px) rotate(calc(var(--jam)*6deg))}}
+@media(max-width:1100px){
+  .corner{width:78px;right:16px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important}
+  .picture.on,.picture.off{animation-duration:1ms}
+  .g-float,.g-top,.g-head,.g-arm,.g-leg,.g-note{animation:none!important}
+}
+
+/* ── Bar size, page edges and footer. The bar is 1360px at most, the page content sits further in: --pad and --wide ── */
+.hero,.work,.contact{--side:max(var(--pad),calc((100% - var(--wide))/2));padding-left:var(--side);padding-right:var(--side)}
+@media(min-width:701px){
+  .tb-bar{left:max(16px,calc((100% - 1360px)/2));right:max(16px,calc((100% - 1360px)/2));padding:0 9px 0 21px;font-size:14px;font-weight:500}
+  .tb-id{gap:8px}
+  .tb-links{gap:32px}
+  .tb-cta{gap:10px;padding:0 14px 0 20px;font-weight:500}
+  .tb-cta i{width:22px;height:22px}
+  .tb-menu{right:max(16px,calc((100% - 1360px)/2))}
+}
+/* The line beside the name */
+.pitch{font-family:var(--body);text-wrap:balance}
+.hero .pitch{margin:0}
+.hero .pitch{font-size:clamp(18px,1.6vw,24px);line-height:1.45}
+@media(min-width:901px){
+  .hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(32px,4vw,64px)}
+  .hero .pitch{grid-column:2;grid-row:1;justify-self:end;width:100%;max-width:340px}
+}
+@media(max-width:900px){
+  .hero .pitch{margin-top:30px;max-width:24em}
+}
+/* Footer */
+.f-row{display:flex;align-items:center;gap:32px;margin-top:clamp(32px,5.5vh,52px)}
+.f-me{display:flex;align-items:center;gap:16px;min-width:0}
+.f-face{flex:none;width:96px;height:96px;border-radius:50%}
+.f-me small{display:block;font-size:14px;font-weight:500;line-height:1.3;margin-bottom:4px}
+.contact .f-row a{text-decoration:none}
+.contact .f-row a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.contact .f-me a{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.f-links{display:flex;gap:12px}
+.f-links a{width:52px;height:52px;border-radius:50%;background:#12110e;color:var(--yellow);transition:transform .25s}   /* as tall as "Say hello" and the email together */
+.f-links a:hover{transform:scale(1.08)}
+.f-links svg{display:block;width:100%;padding:14px}
+@media(max-width:700px){
+  .contact{padding-bottom:96px}
+  .f-row{flex-direction:column;align-items:flex-start;gap:18px}
+  .f-face{width:76px;height:76px}
+  .contact .f-me a{font-size:21px}
+}
+
+/* ── Colours: black, cream, yellow and red ── */
+:root{--sky:#12110e;--ink:#12110e;--paper:#f2ecde;--yellow:#ffc928}
+body{color:#f2ecde}
+.hero,.reel,.work{background:linear-gradient(rgba(242,236,222,.05) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(242,236,222,.05) 1px,transparent 1px) calc(50% + 24px) 0/48px 100%,#12110e}
+.hero{margin-top:-82px}
+.hero h1,.reel h2,.work h2,.contact h2{text-transform:uppercase;letter-spacing:-.035em}
+.work h2{color:#f2ecde}
+.tb-bar,.tb-menu{background:rgba(28,26,21,.92);border-color:rgba(255,245,230,.16);color:#f2ecde}
+.tb-cta{background:#f2ecde;color:#12110e}
+.tb-cta i{background:#ffc928}
+.tb-burger b{background:#12110e}
+.reelnote p{color:#f2ecde}
+.tile{border-top:1px solid rgba(242,236,222,.28);padding-top:14px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.tile .img{grid-column:1/-1;order:2;border-radius:4px;margin-top:12px}
+.tile p{color:#a9a294;font:400 21px/1 var(--osd)}
+.contact{color:#12110e}
+.f-face{background:#f2ecde}
+.tb-row small{color:#b5ad9d}
+.tb-row:hover{background:rgba(255,255,255,.08)}
+.tb-row svg{background:#f2ecde;color:#12110e}
+.tb-small{border-color:rgba(255,255,255,.18)}
+:root{--red:#e8222e}
+/* Name section: crumpled paper with a thin grid, selection box around the name */
+.hero{color:#131313;padding-top:calc(clamp(50px,9vh,104px) + 82px);background:linear-gradient(rgba(20,20,20,.11) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(20,20,20,.11) 1px,transparent 1px) calc(50% + 24px) 0/48px 100%,url(media/paper-light.jpg) 50% 0/900px}
+.hero h1{color:#131313;font-size:clamp(48px,9vw,136px);position:relative;padding:.06em .1em .15em;border:2px solid var(--red);justify-self:start;width:max-content}
+.hero .pitch{color:#131313;padding-bottom:0;font-weight:500}
+.x-h{position:absolute;width:13px;height:13px;background:#fff;border:2px solid var(--red);translate:-50% -50%}
+@media(max-width:700px){
+  .x-h{width:10px;height:10px}
+}
+.x-tear{position:relative;height:0}
+.reel{position:relative}
+/* The red of the TV */
+.vA{background:linear-gradient(172deg,#f4444e,var(--red) 42%,#c91722)}
+.vA-neck{background:linear-gradient(#8a0f17,#c91722)}
+.vA-foot{background:linear-gradient(170deg,#f4444e,#c91722)}
+.grid>:nth-child(1) .img{--c1:#ffc928!important;--c2:#12110e!important}
+.grid>:nth-child(2) .img{--c1:#f2ecde!important;--c2:#e2452f!important}
+.grid>:nth-child(3) .img{--c1:#e2452f!important;--c2:#f2ecde!important}
+.grid>:nth-child(4) .img{--c1:#2b2820!important;--c2:#ffc928!important}
+.sp-panel::before{background:radial-gradient(50% 36% at 50% 50%,rgba(14,13,10,.6),transparent),linear-gradient(rgba(18,17,14,.3),rgba(18,17,14,.2) 45%,rgba(18,17,14,.42))}
+.sp-wall rect[fill="#f3efe6"]{fill:#cbb9b4}
+.sp-wall{opacity:0.8}   /* the glow sits on the icons inside the drawing, so it scales with them */
+.sp-wall g>rect:first-child{stroke:rgba(255,235,255,.16);stroke-width:2}
+.skills{background:linear-gradient(rgba(242,236,222,.05) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(242,236,222,.05) 1px,transparent 1px) calc(50% + 24px) 0/48px 100%,#12110e}
+.sp-panel::after{background:repeating-linear-gradient(rgba(255,255,255,.07) 0,rgba(0,0,0,.24) 2px,rgba(255,255,255,.07) 4px);box-shadow:inset 0 0 calc(var(--t)*.175) rgba(0,0,0,.6)}
+.sp-stage::before{background:rgba(242,226,200,.13)}
+.sp-stage::after{background:rgba(10,9,7,.72)}
+.brands{background:linear-gradient(rgba(242,236,222,.05) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(242,236,222,.05) 1px,transparent 1px) calc(50% + 24px) 0/48px 100%,#12110e;padding:clamp(24px,4vh,44px) 0 clamp(20px,4vh,40px)}
+.brands h2{--side:max(var(--pad),calc((100% - var(--wide))/2));padding:0 var(--side);color:#f2ecde;font-size:clamp(22px,2.5vw,36px)}
+/* An editing timeline: the clips slide, the ruler stays still. --row: height of the clips, --clip: their width */
+.br-bar{--row:clamp(48px,4.4vw,64px);--clip:clamp(168px,21vw,330px);position:relative;margin-top:clamp(12px,1.3vw,18px);padding-bottom:clamp(12px,1.15vw,17px);background:rgba(6,5,4,.5);color:#12110e;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.br-bar.held{cursor:grabbing}
+.br-track{display:flex;width:max-content;will-change:transform}
+.br-set{display:flex;flex:none;margin:0;padding:0;list-style:none}
+.br-set li{flex:none;width:var(--clip);padding:3px 3px 3px 0}
+.br-rule{display:grid;grid-template-columns:repeat(4,1fr);height:22px;font:400 clamp(14px,1.1vw,16px)/1 var(--osd);color:rgba(242,236,222,.55);background:repeating-linear-gradient(90deg,rgba(242,236,222,.3) 0 1px,transparent 1px 2.5%) 0 100%/100% 5px no-repeat}
+.br-rule span{padding-left:11px;border-left:1px solid rgba(242,236,222,.3)}
+.br-item{display:flex;align-items:center;justify-content:center;gap:.5em;height:calc(var(--row) - 6px);border-radius:5px;background:var(--tint);font:400 clamp(16px,1.5vw,22px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap;color:inherit;text-decoration:none}
+.br-item img{display:block;height:calc(var(--row)*.62*var(--size,1));width:auto;filter:brightness(0);-webkit-user-drag:none;pointer-events:none}
+.br-item i{width:1.15em;height:1.15em;background:currentColor;flex:none}
+.skills+.brands+.work{padding-top:clamp(50px,8vh,84px)}
+/* Name alone in the top bar */
+.tb-bar{padding-left:28px}
+@media(max-width:700px){
+  .tb-bar{padding-left:20px}
+}
+
+/* ── Left edge, name text and TV buttons. Every heading starts on the same line as the Z ── */
+.hero h1{margin-left:calc(-.138em - 2px)}
+.reel h2,.brands h2,.work h2,.contact h2{text-indent:-.028em}
+.hero .pitch strong{display:block;font-weight:700}
+@media(min-width:901px){
+  .hero .pitch{align-self:center}
+}
+.reel{--side:max(var(--pad),calc((100% - var(--wide))/2));padding-left:var(--side);padding-right:var(--side)}
+.vA .chs [aria-pressed=true]{background:var(--yellow);color:#12110e}
+.vA #power[aria-pressed=true]{background:linear-gradient(#a5a29b,#8b8881);color:#2b2925;box-shadow:inset 0 2px 4px rgba(0,0,0,.35);transform:translateY(2px)}
+/* Headings in normal letters; only the name stays in capitals */
+.reel h2,.brands h2,.work h2,.contact h2{text-transform:none;letter-spacing:-.025em}
+@media(max-width:900px){.hero{padding-top:138px}.hero h1{font-size:clamp(48px,10vw,90px)}}
+@media(max-width:700px){.hero{padding-top:108px}.corner{right:10px}}
+@media(max-width:999px){.reel .reelnote{padding-top:calc(var(--lift) + 22px)}}
+/* Side by side: the small text starts level with the top of the letters in Showreel */
+@media(min-width:561px){.reelnote{align-items:flex-start}.reelnote p{margin-top:calc(var(--rh)*.187 - .345em)}}
+@media(min-width:561px) and (max-width:999px){.reel .reelnote{padding-top:calc(var(--lift) + 32px)}.reelnote p{margin-bottom:-12px}}
+/* Torn paper edge: a gentle uneven line, rising on the right. --tear is how far it rises and falls */
+:root{--tear:clamp(40px,5.6vw,104px)}
+/* --lift: how far the torn edge is moved up. Showreel gets the same amount back as space above it, so it stays where it is */
+:root{--lift:calc(clamp(34px,6vh,60px) - clamp(10px,2vh,20px))}
+.hero{padding-bottom:calc(var(--tear) + clamp(34px,6vh,60px) - var(--lift))}
+.reel{margin-top:calc(var(--tear)*-1);padding-top:calc(var(--tear) - 10px)}
+.x-tear{z-index:1;pointer-events:none}
+.x-tear canvas{position:absolute;left:0;top:calc(var(--tear)*-1);display:block}
+.hero .pitch strong span{font-weight:500}
+/* The Showreel text starts on the same line as the text beside the name; --pitch-w is measured in the last script */
+@media(min-width:1000px){
+  .reelnote p{flex:none;width:var(--pitch-w,325px);max-width:none;white-space:nowrap;font-size:clamp(14px,1.35vw,17px)}
+}
+/* SUPER POWERS: puffy cream letters in the heading font, yellow cards */
+.sp-stage{aspect-ratio:851.39/340.06}
+.sp-word{position:absolute;left:50%;top:50%;width:114%;height:auto;translate:-50% -50%;filter:brightness(1.035) drop-shadow(0 0 1.7cqw rgba(255,238,200,.36))}   /* slightly brighter, with a very soft glow */
+.sp-pill{left:var(--x);top:var(--y);background:var(--yellow);color:#12110e}
+.sp-pill{font-size:max(2.1cqw,clamp(8.5px,2.55vw,11px))}   /* grows with the title, but never too small to read on phones */
+@media(max-width:640px){
+  .sp-pill{padding:.36em .8em}
+}
+/* Projects with a video: play button on the picture, and the player it opens */
+.play{position:absolute;left:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:var(--yellow);color:#12110e;display:grid;place-items:center;transition:transform .25s}
+.play svg{width:26px;fill:currentColor}
+.tile:hover .play{transform:scale(1.1)}
+@media(max-width:560px){.play{width:40px;height:40px;left:10px;bottom:10px}.play svg{width:20px}}
+.player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(18,17,14,.94);overflow:hidden}
+.player[open]{display:grid;place-items:center}
+.player::backdrop{background:none}
+.player video{display:block;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);border-radius:8px;background:#000}
+.p-close{position:absolute;z-index:1;top:16px;right:16px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#f2ecde;color:#12110e;display:grid;place-items:center;cursor:pointer}
+.p-close svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+</style>
+</head>
+<body>
+
+<nav class="tb-bar" aria-label="Main">
+  <a class="tb-id" href="#top"><span data-name></span></a>
+  <div class="tb-links"><a href="#reel">Reel</a><a href="#skills">Skills</a><a href="#work">Work</a></div>
+  <div class="tb-end">
+    <button class="tb-cta" type="button" aria-expanded="false" aria-controls="tbMenu">Contact<i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+    <button class="tb-burger" type="button" aria-expanded="false" aria-controls="tbMenu" aria-label="Menu"><b></b><b></b><b></b></button>
+  </div>
+</nav>
+<div class="tb-menu" id="tbMenu">
+  <div class="tb-small"><a href="#reel">Reel</a><a href="#skills">Skills</a><a href="#work">Work</a></div>
+  <a class="tb-row" id="tbInsta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.300"/><circle cx="17.300" cy="6.700" r="1.200" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b><small></small></span></a>
+  <a class="tb-row" id="tbLinked" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v10M11 20V10M11 14.500a4 4 0 0 1 8 0V20"/><circle cx="5" cy="4.800" r="1.900" fill="currentColor" stroke="none"/></svg><span><b>LinkedIn</b><small></small></span></a>
+  <a class="tb-row" id="tbMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.500" width="20" height="15" rx="3"/><path d="m3 7 9 6.500L21 7"/></svg><span><b>Email</b><small></small></span></a>
+</div>
+
+<main id="top">
+  <header class="hero"><h1 data-name></h1><p class="pitch" id="role"></p></header>
+
+  <section class="reel" id="reel" aria-label="Showreel">
+    <div class="reelnote"><h2>Showreel</h2><p>Pick a reel under the screen.<br>Click the screen to watch full size.</p></div>
+    <div class="tvwrap" id="tv">
+      <div class="v-body vA"><div class="v-bez"><button class="screen" id="screen" type="button" aria-label="Watch full screen">
+            <span class="picture" id="picture">
+              <span class="osd"><span><b id="chno"></b> <span id="chtitle"></span></span><span id="tc">00:00:00:00</span></span>
+              <video id="video" playsinline loop muted preload="metadata" hidden></video>
+              <canvas class="demo" id="demo" width="960" height="540"></canvas>
+              <span class="osd"><span id="frames"></span><span class="bar"><i id="bar"></i></span></span>
+              <canvas class="noise" id="noise" width="160" height="120"></canvas>
+            </span>
+            <span class="glass"></span>
+          </button></div><div class="v-row"><span class="v-name">zishaan</span><div class="chs v-pill" id="chs" role="group" aria-label="Choose a reel"></div><i class="v-ticks" aria-hidden="true"></i><button class="key" id="sound" type="button" aria-label="Reel sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="soundicon" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button class="key" type="button" aria-label="Full screen" id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button><button class="key" id="power" type="button" aria-label="TV power" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.8a8 8 0 1 0 11 0"/></svg></button><i class="v-led" aria-hidden="true"></i></div></div><i class="vA-neck"></i><i class="vA-foot"></i>
+    </div>
+  </section>
+
+  <section class="skills" id="skills" aria-label="Skills"><div class="sp-panel"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="x-glow" filterUnits="userSpaceOnUse" x="-1100" y="-200" width="3400" height="800" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1" result="a"/><feColorMatrix in="SourceGraphic" type="saturate" values="2"/><feColorMatrix values="1.3 0 0 0 0 0 1.3 0 0 0 0 0 1.3 0 0 .35 -.45 .75 0 -.1" result="l"/><feGaussianBlur in="l" stdDeviation="32.8" result="far"/><feGaussianBlur in="l" stdDeviation="9.8" result="near"/><feComponentTransfer in="near" result="top"><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge result="m"><feMergeNode in="far"/><feMergeNode in="far"/><feMergeNode in="a"/></feMerge><feBlend in="top" in2="m" mode="screen"/></filter></svg><svg class="sp-wall" id="sp-wall" viewBox="599.5 -151.1 1 685.45" aria-hidden="true"></svg><div class="sp-stage" id="sp-stage" role="img"><img class="sp-word" src="media/super-powers.webp" srcset="media/super-powers-small.webp 1100w, media/super-powers.webp 2200w" sizes="(max-width:1100px) 85vw, 1190px" width="2200" height="802" alt="" loading="lazy" decoding="async"></div></div></section>
+
+  <section class="brands" id="brands" aria-labelledby="brandsTitle"><h2 id="brandsTitle">Brands on my timeline</h2><div class="br-bar" id="brBar"><div class="br-rule" aria-hidden="true"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span></div><div class="br-track" id="brTrack"></div></div></section>
+
+  <section class="work" id="work"><h2>Selected Work</h2><div class="grid" id="grid"></div></section>
+</main>
+<footer class="contact" id="contact"><h2>Got something to&nbsp;cut?</h2>
+  <div class="f-row">
+    <div class="f-me"><svg class="f-face" viewBox="-138 -138 276 276" aria-hidden="true"><ellipse rx="111" ry="97.500" fill="#070405"/><g transform="rotate(23) translate(-206 -274)"><path d="M237.87 187.52C236.93 191.14 229.6 193.04 226.39 194.24C213.53 199.03 199.26 199.36 185.72 197.63C181.91 197.15 173.21 196.62 171.18 192.92C172.3 190.18 183.13 187.72 186.2 186.96C199.1 183.78 213.03 182.5 226.22 184.71C230.08 185.36 234.46 185.54 237.87 187.52ZM273.17 205.53C270.17 205.58 266.66 203.57 263.97 202.25C256.82 198.73 249.08 194.78 243.26 189.32C245.71 188.94 248.8 190.78 251.07 191.71C258.6 194.77 267.72 199.29 273.17 205.53ZM237.5 193.45C239.73 198.73 238.13 206.56 238.51 212.28C238.64 214.29 239.32 217.3 238.25 219.12C236.67 221.79 231.26 223.89 228.55 225.18C217.96 230.22 205.59 233.84 193.99 229.86C191.21 228.91 187.43 227.2 185.47 224.92C183.68 222.83 182.85 219.41 181.72 216.93C179.29 211.61 175.8 205.9 174.64 200.13C177.61 199.27 181.76 200.99 184.84 201.59C188.94 202.38 193.54 202.29 197.7 202.37C212.77 202.67 224.04 199.7 237.5 193.45ZM167.71 194.55C168.58 198.88 163.63 204.86 161.24 208.31C153.66 219.23 144.26 228.89 132.65 235.51C129.91 237.07 121.99 241.27 119.09 240.44C117.86 238.29 124.71 228.84 126.47 226.64C135.01 215.94 144.35 207.19 155.9 199.79C158.22 198.3 165.36 193.53 167.71 194.55ZM242.45 194.07C245.69 195.17 248.57 198.07 251.54 199.81C258.06 203.62 264.96 207.56 272.18 209.83C275.93 211.01 281.82 211.3 283.39 215.43C281.45 219.34 279.51 223.24 277.57 227.14C269.33 223.92 268.89 231.09 264.51 236.43C258.75 236 244.64 225.5 242.83 219.81C241.56 215.78 242.3 210.62 242.14 206.43C242 202.69 241.23 197.59 242.45 194.07ZM170.41 201.65C172.21 203.74 173.03 206.73 174.09 209.25C176.29 214.5 181.98 223.4 181.39 228.94C179.85 243.51 166.34 253.06 153.86 258.12C150.26 259.57 145.8 261.7 141.86 261.8C140.35 261.84 138.68 259.33 137.56 258.42C134.93 256.28 123.79 246.47 123.59 243.8C126.55 241.54 131.21 240.66 134.56 238.79C140.96 235.2 146.62 230.57 151.98 225.59C156.72 221.19 160.95 215.67 164.66 210.37C166.45 207.8 167.81 203.37 170.41 201.65ZM286.57 219.11C292.25 223.9 299.49 239.24 300.59 246.5C299.32 248.37 296.16 250.98 293.89 251C290.85 248.24 287.73 239.9 284.7 235.98C283.64 234.6 281.07 232.51 280.95 230.74C280.83 228.72 285.14 220.78 286.57 219.11ZM238.42 224.44C240.2 228.66 239 240.84 239.21 246.05C239.3 248.37 240.08 251.79 238.77 253.86C234.99 259.84 216.9 262.04 210.48 262.04C207.81 262.04 204.06 262.32 201.64 260.93C199.62 259.77 198.78 255.47 197.88 253.46C194.74 246.49 191.7 239.5 188.6 232.54C190.99 231.86 195.53 234.19 198.18 234.76C202.18 235.6 207.23 235.45 211.25 234.82C217.72 233.79 224.05 231.63 229.99 228.88C232.71 227.61 235.46 224.99 238.42 224.44ZM243.35 227.73C246.94 229.7 249.8 233.18 253.37 235.34C256.02 236.94 260.17 238.2 262.02 240.65C258.2 246.72 254.38 252.8 250.55 258.88C240.64 257.45 242.79 243.18 242.89 236.16C242.92 233.5 242.07 230.12 243.35 227.73ZM184.37 234.15C187.42 236.03 188.81 242.6 190.22 245.85C191.77 249.42 197.68 259.48 196.96 262.91C195.57 269.54 180.88 280.5 174.88 283.12C172.64 284.09 168.91 285.87 166.43 285.36C164.47 284.95 162.46 282.14 161.08 280.82C157.78 277.68 146.97 268.9 145.64 265.41C150.06 262.81 155.59 261.79 160.28 259.54C171.52 254.17 179.48 245.39 184.37 234.15ZM116.38 245.49C115.89 247.54 116.19 249.8 115.83 251.91C114.76 258.18 113.31 264.44 111.37 270.49C110.56 273.04 110.16 276.55 108.28 278.52C107.36 276.85 107.97 274.48 108 272.61C108.11 266.02 110.4 258.61 112.72 252.5C113.53 250.38 114.08 246.39 116.38 245.49ZM120.44 247.79C123.37 248.82 125.9 252.62 128.2 254.71C131.51 257.71 136.65 261.33 138.95 265.12C141.9 269.99 140.39 288.56 136.68 292.87C132.77 292.75 125.29 288.88 122.23 292.64C121.45 293.6 121.4 294.95 120.89 296.03C116.71 294.83 112.53 293.63 108.35 292.42C106.65 287.96 110.93 282.98 112.56 278.92C115.35 271.99 117.31 264.53 118.66 257.18C119.23 254.12 119.41 250.72 120.44 247.79ZM301.43 251.33C305.03 256.49 304.3 270.04 303.99 276.22C303.86 278.72 304.07 282.5 302.33 284.47C300.98 283.9 299.63 283.33 298.28 282.76C297.89 278.01 298.78 273.3 298.24 268.49C297.74 264.07 295.89 259.8 295.57 255.42C297.53 254.06 299.48 252.69 301.43 251.33ZM238.85 259.15C240.54 261.35 239.71 265.8 239.77 268.56C239.82 271.03 240.38 274.13 239.77 276.53C238.5 281.45 233.68 286.41 231.17 290.81C230.31 292.33 229.2 295.42 227.49 296.16C224.65 297.4 218.38 295.86 215.95 293.95C213.64 292.13 210.12 281.63 208.92 278.48C207.82 275.6 202.91 267.95 204.18 265.41C212.07 265.15 219.32 265.84 227.13 263.81C230.48 262.94 235.93 259.31 238.85 259.15ZM243.8 259.95C245.16 260.87 246.52 261.79 247.88 262.71C246.67 264.78 245.46 266.86 244.25 268.94C242.94 267.26 243 262.11 243.8 259.95ZM199.23 267.25C202.75 271.26 206.06 281.81 208.35 287.11C209.44 289.65 211.84 292.78 211.98 295.58C212.11 298.32 209.01 304.03 206.61 305.43C204.03 306.93 198.95 304.71 196.21 304.16C192.2 303.36 187.66 303.2 183.81 301.8C180.6 300.63 172.42 292.21 170.45 289.27C172.83 287.11 180.71 284.63 184.66 281.67C188.39 278.87 191.67 275.93 194.79 272.46C196.3 270.79 197.44 268.61 199.23 267.25ZM144.75 271.01C149.83 273.79 154.3 279.47 158.34 283.57C159.85 285.1 162.72 286.72 163.57 288.73C164.52 290.96 163.89 295.5 162.76 297.57C155.6 296.15 148.45 294.74 141.29 293.32C141.76 289.11 143.63 285 143.93 280.72C144.12 277.92 143.34 273.37 144.75 271.01ZM301.53 288.37C302.69 291.46 300.47 296.16 299.31 299.11C296.57 306.13 291.59 320.27 285.67 324.99C283.14 324.6 276.36 320.88 275.25 318.54C281.04 313.74 286.97 309.4 290.61 302.56C292.91 298.25 294.8 290.97 297.62 287.47C298.92 287.77 300.22 288.07 301.53 288.37ZM168.16 293.27C170.39 295.39 172.61 297.51 174.84 299.63C172.4 299.18 169.96 298.73 167.53 298.28C166.85 296.75 167.02 294.57 168.16 293.27ZM121.46 300.98C123.2 304.66 123.16 309.6 124.25 313.57C125.25 317.22 127.24 320.7 127.89 324.39C126.24 325.81 121.63 326.65 119.54 325.86C115.43 319.42 112.72 312.42 110.62 305.11C109.99 302.89 108.48 299.58 109.53 297.38C113.51 298.58 117.48 299.78 121.46 300.98ZM215.43 298.72C218.59 299.32 221.75 299.92 224.91 300.53C223.04 310.79 224.84 305.88 229.49 312.68C225.25 314.56 221.02 316.44 216.78 318.32C215.43 315.9 217.1 312.8 215.89 310.18C215.02 308.33 212.72 307.9 211.18 306.83C212.6 304.13 214.02 301.42 215.43 298.72ZM258.02 323.49C255.83 326.3 253.64 329.12 251.45 331.93C245.09 326.87 238.73 321.8 232.37 316.74C234.28 315.09 236.19 316.73 238.08 317.71C241.21 319.33 244.84 321.06 248.33 321.79C251.26 322.41 255.47 322.01 258.02 323.49ZM245.94 333.39C241.12 335.5 235.51 335.76 230.46 338.32C227.38 339.88 223.73 343.63 220.43 344.2C219.29 339.27 221.19 330.62 221.71 325.4C221.91 323.37 221.38 320.69 223.3 319.43C224.55 318.62 226.07 317.86 227.56 318.3C230.03 319.02 238.98 327 241.62 329.06C243.25 330.33 245.45 331.38 245.94 333.39ZM282.74 328.44C282.04 331.8 270.98 343.07 267.66 344.08C263.71 340.97 259.76 337.86 255.81 334.74C256.49 329.11 264.28 320.38 270.36 320.99C272.87 321.24 280.57 326.71 282.74 328.44ZM217.24 323.32C218.5 324.91 217.7 327.82 217.46 329.79C216.83 334.92 217.53 343.24 215.65 347.8C212.21 347.35 208.77 346.9 205.33 346.45C207.65 340.9 212.06 336.76 213.99 330.31C214.69 327.98 214.79 324.37 217.24 323.32ZM129.44 328.25C133.2 331.3 135.39 336.9 138.7 340.56C141.51 343.68 145.65 345.83 148.13 349.15C147.6 350.43 147.08 351.71 146.55 352.99C143.78 352.7 141.2 350.03 139.12 348.26C134 343.9 125.36 336.87 122.68 330.69C124.94 329.88 127.19 329.07 129.44 328.25ZM263.96 346.9C262.38 350.05 256.79 352.7 253.7 354.31C246.02 358.33 238.66 361.67 230.46 364.43C227.15 365.55 222.07 367.73 218.59 367.02C217.96 364.44 218.75 352.78 220.2 350.56C224.85 343.38 243.21 335.45 251.44 337.21C253.76 337.71 262.72 344.9 263.96 346.9ZM215.17 352.3C214.81 357.44 214.44 362.57 214.08 367.7C209.99 369.52 196.3 370.17 192.24 368.51C192.28 366.04 193.99 355.29 195.44 353.7C199.88 348.82 209.73 350.14 215.17 352.3ZM190.16 356.36C190.54 359.32 189.66 365.89 187.52 368.12C179 368.54 166.23 364.07 158.59 360.32C155.86 358.98 152.12 357.83 150.15 355.48C150.89 354.12 151.62 352.76 152.36 351.4C160.04 353.74 166.99 357.02 175.22 357.69C180.06 358.08 186.3 355.78 190.16 356.36Z" fill="#F83943" fill-rule="evenodd"/><path d="M274.41 237.7C260.86 259.84 247.31 281.99 233.75 304.13C234.87 305.81 237.06 306.93 238.74 308.08C249.22 315.27 263.78 316.68 274.17 308.62C290.75 295.77 293.13 272.14 285.15 254.04C283.31 249.87 278.46 239.74 274.41 237.7ZM207.37 315.38C201.72 313.71 195.6 312.92 189.8 311.87C177.35 309.64 164.8 307.37 152.42 304.76C147.37 303.7 142.31 302.82 137.23 301.9C135.12 301.52 132.81 300.43 130.79 301.37C130.84 305.79 132.42 310.33 133.76 314.48C139.71 332.87 154.19 346.32 173.64 348.74C189.44 350.71 202.5 341.03 206.17 325.74C206.95 322.51 208.1 318.66 207.37 315.38Z" fill="#fff"/></g></svg><div><small>Say hello</small><a id="mail"></a></div></div>
+    <div class="f-links"><a id="fInsta" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.300"/><circle cx="17.300" cy="6.700" r="1.200" fill="currentColor" stroke="none"/></svg></a><a id="fLinked" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v10M11 20V10M11 14.500a4 4 0 0 1 8 0V20"/><circle cx="5" cy="4.800" r="1.900" fill="currentColor" stroke="none"/></svg></a></div>
+  </div>
+</footer>
+
+<dialog class="player" id="player"><button class="p-close" id="pclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video id="pvideo" controls playsinline preload="none"></video></dialog>
+
+<button class="guy corner" type="button" aria-pressed="false" aria-label="Put the headphones on and play music"><span class="hint" aria-hidden="true"></span><svg viewBox="-150 -238 300 462" aria-hidden="true"><g stroke-linejoin="round"><g transform="scale(1 1)"><g class="g-leg r"><path d="M3 150H36L38 196C48 199 52 206 51 216H5Z" fill="#0579C2" stroke="#070405" stroke-width="15" stroke-linejoin="round"/><path d="M3 150H36L38 196C48 199 52 206 51 216H5Z" fill="#0579C2"/>
+<path d="M4.200 186 37.600 184 38 196C48 199 52 206 51 216H5Z" fill="#F83943"/><path d="M4 186 38 184M5 201 40 198M16 186V216M28 185 31 216" fill="none" stroke="#070405" stroke-width="4"/></g></g><g transform="scale(-1 1)"><g class="g-leg l"><path d="M3 150H36L38 196C48 199 52 206 51 216H5Z" fill="#0579C2" stroke="#070405" stroke-width="15" stroke-linejoin="round"/><path d="M3 150H36L38 196C48 199 52 206 51 216H5Z" fill="#0579C2"/>
+<path d="M4.200 186 37.600 184 38 196C48 199 52 206 51 216H5Z" fill="#F83943"/><path d="M4 186 38 184M5 201 40 198M16 186V216M28 185 31 216" fill="none" stroke="#070405" stroke-width="4"/></g></g></g><g class="g-top"><g stroke-linejoin="round"><g transform="scale(1 1)"><g class="g-arm r"><g fill="none" stroke-linecap="round"><path d="M36 104C54 114 62 128 65 146" stroke="#070405" stroke-width="42"/><path d="M36 104C54 114 62 128 65 146" stroke="#0579C2" stroke-width="27"/></g>
+<path d="M50 141 78 134C84 150 82 166 68 168 54 169 49 156 50 141Z" fill="#F83943" stroke="#070405" stroke-width="15"/><path d="M50 141 78 134C84 150 82 166 68 168 54 169 49 156 50 141Z" fill="#F83943"/><path d="M36 104C54 114 62 128 65 137" fill="none" stroke="#0579C2" stroke-width="27"/><path d="M50 141 79 134M51 153 81 149M60 139 62 167M70 137 73 166" fill="none" stroke="#070405" stroke-width="4" stroke-linecap="round"/></g></g><g transform="scale(-1 1)"><g class="g-arm l"><g fill="none" stroke-linecap="round"><path d="M36 104C54 114 62 128 65 146" stroke="#070405" stroke-width="42"/><path d="M36 104C54 114 62 128 65 146" stroke="#0579C2" stroke-width="27"/></g>
+<path d="M50 141 78 134C84 150 82 166 68 168 54 169 49 156 50 141Z" fill="#F83943" stroke="#070405" stroke-width="15"/><path d="M50 141 78 134C84 150 82 166 68 168 54 169 49 156 50 141Z" fill="#F83943"/><path d="M36 104C54 114 62 128 65 137" fill="none" stroke="#0579C2" stroke-width="27"/><path d="M50 141 79 134M51 153 81 149M60 139 62 167M70 137 73 166" fill="none" stroke="#070405" stroke-width="4" stroke-linecap="round"/></g></g>
+<path d="M-40 78H40L37 158C20 164-20 164-37 158Z" fill="#0579C2" stroke="#070405" stroke-width="15"/><path d="M-40 78H40L37 158C20 164-20 164-37 158Z" fill="#0579C2"/>
+<path d="M-31 78H31L19 142H37.500L37 158C20 164-20 164-37 158L-37.500 142H-19Z" fill="#F83943"/>
+<path d="M-31 78-19 142M31 78 19 142M-38 142H38M-26 105Q0 114 26 105M-22 124Q0 132 22 124M0 130V162M-20 142-21 161M20 142 21 161" fill="none" stroke="#070405" stroke-width="4"/>
+<ellipse cy="111" rx="5" ry="8" fill="#070405"/><path d="M0 109-13 101M0 109 13 101M0 112-14 112M0 112 14 112M0 115-11 124M0 115 11 124" stroke="#070405" stroke-width="3" stroke-linecap="round"/></g><g class="g-head"><ellipse rx="111" ry="97.500" fill="#070405"/><g transform="rotate(23) translate(-206 -274)"><path d="M237.87 187.52C236.93 191.14 229.6 193.04 226.39 194.24C213.53 199.03 199.26 199.36 185.72 197.63C181.91 197.15 173.21 196.62 171.18 192.92C172.3 190.18 183.13 187.72 186.2 186.96C199.1 183.78 213.03 182.5 226.22 184.71C230.08 185.36 234.46 185.54 237.87 187.52ZM273.17 205.53C270.17 205.58 266.66 203.57 263.97 202.25C256.82 198.73 249.08 194.78 243.26 189.32C245.71 188.94 248.8 190.78 251.07 191.71C258.6 194.77 267.72 199.29 273.17 205.53ZM237.5 193.45C239.73 198.73 238.13 206.56 238.51 212.28C238.64 214.29 239.32 217.3 238.25 219.12C236.67 221.79 231.26 223.89 228.55 225.18C217.96 230.22 205.59 233.84 193.99 229.86C191.21 228.91 187.43 227.2 185.47 224.92C183.68 222.83 182.85 219.41 181.72 216.93C179.29 211.61 175.8 205.9 174.64 200.13C177.61 199.27 181.76 200.99 184.84 201.59C188.94 202.38 193.54 202.29 197.7 202.37C212.77 202.67 224.04 199.7 237.5 193.45ZM167.71 194.55C168.58 198.88 163.63 204.86 161.24 208.31C153.66 219.23 144.26 228.89 132.65 235.51C129.91 237.07 121.99 241.27 119.09 240.44C117.86 238.29 124.71 228.84 126.47 226.64C135.01 215.94 144.35 207.19 155.9 199.79C158.22 198.3 165.36 193.53 167.71 194.55ZM242.45 194.07C245.69 195.17 248.57 198.07 251.54 199.81C258.06 203.62 264.96 207.56 272.18 209.83C275.93 211.01 281.82 211.3 283.39 215.43C281.45 219.34 279.51 223.24 277.57 227.14C269.33 223.92 268.89 231.09 264.51 236.43C258.75 236 244.64 225.5 242.83 219.81C241.56 215.78 242.3 210.62 242.14 206.43C242 202.69 241.23 197.59 242.45 194.07ZM170.41 201.65C172.21 203.74 173.03 206.73 174.09 209.25C176.29 214.5 181.98 223.4 181.39 228.94C179.85 243.51 166.34 253.06 153.86 258.12C150.26 259.57 145.8 261.7 141.86 261.8C140.35 261.84 138.68 259.33 137.56 258.42C134.93 256.28 123.79 246.47 123.59 243.8C126.55 241.54 131.21 240.66 134.56 238.79C140.96 235.2 146.62 230.57 151.98 225.59C156.72 221.19 160.95 215.67 164.66 210.37C166.45 207.8 167.81 203.37 170.41 201.65ZM286.57 219.11C292.25 223.9 299.49 239.24 300.59 246.5C299.32 248.37 296.16 250.98 293.89 251C290.85 248.24 287.73 239.9 284.7 235.98C283.64 234.6 281.07 232.51 280.95 230.74C280.83 228.72 285.14 220.78 286.57 219.11ZM238.42 224.44C240.2 228.66 239 240.84 239.21 246.05C239.3 248.37 240.08 251.79 238.77 253.86C234.99 259.84 216.9 262.04 210.48 262.04C207.81 262.04 204.06 262.32 201.64 260.93C199.62 259.77 198.78 255.47 197.88 253.46C194.74 246.49 191.7 239.5 188.6 232.54C190.99 231.86 195.53 234.19 198.18 234.76C202.18 235.6 207.23 235.45 211.25 234.82C217.72 233.79 224.05 231.63 229.99 228.88C232.71 227.61 235.46 224.99 238.42 224.44ZM243.35 227.73C246.94 229.7 249.8 233.18 253.37 235.34C256.02 236.94 260.17 238.2 262.02 240.65C258.2 246.72 254.38 252.8 250.55 258.88C240.64 257.45 242.79 243.18 242.89 236.16C242.92 233.5 242.07 230.12 243.35 227.73ZM184.37 234.15C187.42 236.03 188.81 242.6 190.22 245.85C191.77 249.42 197.68 259.48 196.96 262.91C195.57 269.54 180.88 280.5 174.88 283.12C172.64 284.09 168.91 285.87 166.43 285.36C164.47 284.95 162.46 282.14 161.08 280.82C157.78 277.68 146.97 268.9 145.64 265.41C150.06 262.81 155.59 261.79 160.28 259.54C171.52 254.17 179.48 245.39 184.37 234.15ZM116.38 245.49C115.89 247.54 116.19 249.8 115.83 251.91C114.76 258.18 113.31 264.44 111.37 270.49C110.56 273.04 110.16 276.55 108.28 278.52C107.36 276.85 107.97 274.48 108 272.61C108.11 266.02 110.4 258.61 112.72 252.5C113.53 250.38 114.08 246.39 116.38 245.49ZM120.44 247.79C123.37 248.82 125.9 252.62 128.2 254.71C131.51 257.71 136.65 261.33 138.95 265.12C141.9 269.99 140.39 288.56 136.68 292.87C132.77 292.75 125.29 288.88 122.23 292.64C121.45 293.6 121.4 294.95 120.89 296.03C116.71 294.83 112.53 293.63 108.35 292.42C106.65 287.96 110.93 282.98 112.56 278.92C115.35 271.99 117.31 264.53 118.66 257.18C119.23 254.12 119.41 250.72 120.44 247.79ZM301.43 251.33C305.03 256.49 304.3 270.04 303.99 276.22C303.86 278.72 304.07 282.5 302.33 284.47C300.98 283.9 299.63 283.33 298.28 282.76C297.89 278.01 298.78 273.3 298.24 268.49C297.74 264.07 295.89 259.8 295.57 255.42C297.53 254.06 299.48 252.69 301.43 251.33ZM238.85 259.15C240.54 261.35 239.71 265.8 239.77 268.56C239.82 271.03 240.38 274.13 239.77 276.53C238.5 281.45 233.68 286.41 231.17 290.81C230.31 292.33 229.2 295.42 227.49 296.16C224.65 297.4 218.38 295.86 215.95 293.95C213.64 292.13 210.12 281.63 208.92 278.48C207.82 275.6 202.91 267.95 204.18 265.41C212.07 265.15 219.32 265.84 227.13 263.81C230.48 262.94 235.93 259.31 238.85 259.15ZM243.8 259.95C245.16 260.87 246.52 261.79 247.88 262.71C246.67 264.78 245.46 266.86 244.25 268.94C242.94 267.26 243 262.11 243.8 259.95ZM199.23 267.25C202.75 271.26 206.06 281.81 208.35 287.11C209.44 289.65 211.84 292.78 211.98 295.58C212.11 298.32 209.01 304.03 206.61 305.43C204.03 306.93 198.95 304.71 196.21 304.16C192.2 303.36 187.66 303.2 183.81 301.8C180.6 300.63 172.42 292.21 170.45 289.27C172.83 287.11 180.71 284.63 184.66 281.67C188.39 278.87 191.67 275.93 194.79 272.46C196.3 270.79 197.44 268.61 199.23 267.25ZM144.75 271.01C149.83 273.79 154.3 279.47 158.34 283.57C159.85 285.1 162.72 286.72 163.57 288.73C164.52 290.96 163.89 295.5 162.76 297.57C155.6 296.15 148.45 294.74 141.29 293.32C141.76 289.11 143.63 285 143.93 280.72C144.12 277.92 143.34 273.37 144.75 271.01ZM301.53 288.37C302.69 291.46 300.47 296.16 299.31 299.11C296.57 306.13 291.59 320.27 285.67 324.99C283.14 324.6 276.36 320.88 275.25 318.54C281.04 313.74 286.97 309.4 290.61 302.56C292.91 298.25 294.8 290.97 297.62 287.47C298.92 287.77 300.22 288.07 301.53 288.37ZM168.16 293.27C170.39 295.39 172.61 297.51 174.84 299.63C172.4 299.18 169.96 298.73 167.53 298.28C166.85 296.75 167.02 294.57 168.16 293.27ZM121.46 300.98C123.2 304.66 123.16 309.6 124.25 313.57C125.25 317.22 127.24 320.7 127.89 324.39C126.24 325.81 121.63 326.65 119.54 325.86C115.43 319.42 112.72 312.42 110.62 305.11C109.99 302.89 108.48 299.58 109.53 297.38C113.51 298.58 117.48 299.78 121.46 300.98ZM215.43 298.72C218.59 299.32 221.75 299.92 224.91 300.53C223.04 310.79 224.84 305.88 229.49 312.68C225.25 314.56 221.02 316.44 216.78 318.32C215.43 315.9 217.1 312.8 215.89 310.18C215.02 308.33 212.72 307.9 211.18 306.83C212.6 304.13 214.02 301.42 215.43 298.72ZM258.02 323.49C255.83 326.3 253.64 329.12 251.45 331.93C245.09 326.87 238.73 321.8 232.37 316.74C234.28 315.09 236.19 316.73 238.08 317.71C241.21 319.33 244.84 321.06 248.33 321.79C251.26 322.41 255.47 322.01 258.02 323.49ZM245.94 333.39C241.12 335.5 235.51 335.76 230.46 338.32C227.38 339.88 223.73 343.63 220.43 344.2C219.29 339.27 221.19 330.62 221.71 325.4C221.91 323.37 221.38 320.69 223.3 319.43C224.55 318.62 226.07 317.86 227.56 318.3C230.03 319.02 238.98 327 241.62 329.06C243.25 330.33 245.45 331.38 245.94 333.39ZM282.74 328.44C282.04 331.8 270.98 343.07 267.66 344.08C263.71 340.97 259.76 337.86 255.81 334.74C256.49 329.11 264.28 320.38 270.36 320.99C272.87 321.24 280.57 326.71 282.74 328.44ZM217.24 323.32C218.5 324.91 217.7 327.82 217.46 329.79C216.83 334.92 217.53 343.24 215.65 347.8C212.21 347.35 208.77 346.9 205.33 346.45C207.65 340.9 212.06 336.76 213.99 330.31C214.69 327.98 214.79 324.37 217.24 323.32ZM129.44 328.25C133.2 331.3 135.39 336.9 138.7 340.56C141.51 343.68 145.65 345.83 148.13 349.15C147.6 350.43 147.08 351.71 146.55 352.99C143.78 352.7 141.2 350.03 139.12 348.26C134 343.9 125.36 336.87 122.68 330.69C124.94 329.88 127.19 329.07 129.44 328.25ZM263.96 346.9C262.38 350.05 256.79 352.7 253.7 354.31C246.02 358.33 238.66 361.67 230.46 364.43C227.15 365.55 222.07 367.73 218.59 367.02C217.96 364.44 218.75 352.78 220.2 350.56C224.85 343.38 243.21 335.45 251.44 337.21C253.76 337.71 262.72 344.9 263.96 346.9ZM215.17 352.3C214.81 357.44 214.44 362.57 214.08 367.7C209.99 369.52 196.3 370.17 192.24 368.51C192.28 366.04 193.99 355.29 195.44 353.7C199.88 348.82 209.73 350.14 215.17 352.3ZM190.16 356.36C190.54 359.32 189.66 365.89 187.52 368.12C179 368.54 166.23 364.07 158.59 360.32C155.86 358.98 152.12 357.83 150.15 355.48C150.89 354.12 151.62 352.76 152.36 351.4C160.04 353.74 166.99 357.02 175.22 357.69C180.06 358.08 186.3 355.78 190.16 356.36Z" fill="#F83943" fill-rule="evenodd"/><path d="M274.41 237.7C260.86 259.84 247.31 281.99 233.75 304.13C234.87 305.81 237.06 306.93 238.74 308.08C249.22 315.27 263.78 316.68 274.17 308.62C290.75 295.77 293.13 272.14 285.15 254.04C283.31 249.87 278.46 239.74 274.41 237.7ZM207.37 315.38C201.72 313.71 195.6 312.92 189.8 311.87C177.35 309.64 164.8 307.37 152.42 304.76C147.37 303.7 142.31 302.82 137.23 301.9C135.12 301.52 132.81 300.43 130.79 301.37C130.84 305.79 132.42 310.33 133.76 314.48C139.71 332.87 154.19 346.32 173.64 348.74C189.44 350.71 202.5 341.03 206.17 325.74C206.95 322.51 208.1 318.66 207.37 315.38Z" fill="#fff"/></g><g class="g-phones"><g class="g-float"><path d="M-120-16C-120-135 120-135 120-16" fill="none" stroke="#070405" stroke-width="25" stroke-linecap="round"/><path d="M-120-16C-120-135 120-135 120-16" fill="none" stroke="#f7c531" stroke-width="11" stroke-linecap="round"/><g transform="scale(1 1)"><rect x="93" y="-25" width="20" height="62" rx="10" fill="#c98a12" stroke="#070405" stroke-width="7"/><rect x="106" y="-33" width="31" height="78" rx="15" fill="#f7c531" stroke="#070405" stroke-width="7.500"/><path d="M126-17V14" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></g><g transform="scale(-1 1)"><rect x="93" y="-25" width="20" height="62" rx="10" fill="#c98a12" stroke="#070405" stroke-width="7"/><rect x="106" y="-33" width="31" height="78" rx="15" fill="#f7c531" stroke="#070405" stroke-width="7.500"/><path d="M126-17V14" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></g></g></g></g></g><g transform="translate(-30 -128) scale(1.3)"><g class="g-note n0"><g transform="scale(0.68)"><g stroke="#070405" fill="#070405" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"><path d="M-13 20V-15L17-23V12" fill="none"/><g stroke-width="10"><ellipse cx="-21" cy="21" rx="9.500" ry="7.500" transform="rotate(-18 -21 21)"/><ellipse cx="9" cy="13" rx="9.500" ry="7.500" transform="rotate(-18 9 13)"/></g></g><g stroke="#f7c531" fill="#f7c531" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-13 20V-15L17-23V12" fill="none"/><g stroke="none"><ellipse cx="-21" cy="21" rx="9.500" ry="7.500" transform="rotate(-18 -21 21)"/><ellipse cx="9" cy="13" rx="9.500" ry="7.500" transform="rotate(-18 9 13)"/></g></g></g></g></g><g transform="translate(-30 -128) scale(1.3)"><g class="g-note n1"><g transform="scale(0.75)"><g stroke="#070405" fill="#070405" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18V-20C6-10 18-10 16 4" fill="none"/><g stroke-width="10"><ellipse cx="-4" cy="19" rx="9.500" ry="7.500" transform="rotate(-18 -4 19)"/></g></g><g stroke="#f4f7f8" fill="#f4f7f8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18V-20C6-10 18-10 16 4" fill="none"/><g stroke="none"><ellipse cx="-4" cy="19" rx="9.500" ry="7.500" transform="rotate(-18 -4 19)"/></g></g></g></g></g><g transform="translate(-30 -128) scale(1.3)"><g class="g-note n2"><g transform="scale(0.75)"><g stroke="#070405" fill="#070405" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18V-20C6-10 18-10 16 4" fill="none"/><g stroke-width="10"><ellipse cx="-4" cy="19" rx="9.500" ry="7.500" transform="rotate(-18 -4 19)"/></g></g><g stroke="#f4f7f8" fill="#f4f7f8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18V-20C6-10 18-10 16 4" fill="none"/><g stroke="none"><ellipse cx="-4" cy="19" rx="9.500" ry="7.500" transform="rotate(-18 -4 19)"/></g></g></g></g></g><g transform="translate(-30 -128) scale(1.3)"><g class="g-note n3"><g transform="scale(0.68)"><g stroke="#070405" fill="#070405" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"><path d="M-13 20V-15L17-23V12" fill="none"/><g stroke-width="10"><ellipse cx="-21" cy="21" rx="9.500" ry="7.500" transform="rotate(-18 -21 21)"/><ellipse cx="9" cy="13" rx="9.500" ry="7.500" transform="rotate(-18 9 13)"/></g></g><g stroke="#f7c531" fill="#f7c531" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-13 20V-15L17-23V12" fill="none"/><g stroke="none"><ellipse cx="-21" cy="21" rx="9.500" ry="7.500" transform="rotate(-18 -21 21)"/><ellipse cx="9" cy="13" rx="9.500" ry="7.500" transform="rotate(-18 9 13)"/></g></g></g></g></g></svg></button>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ── Fill the page from SITE ── */
+document.title = SITE.name;
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = SITE.name);
+{ const b = document.createElement("strong"); SITE.role.split("&").forEach((t, i) => { if (i) { const a = document.createElement("span"); a.textContent = "&"; b.append(a); } b.append(t); }); $("role").replaceChildren(b, " " + SITE.about); }
+
+$("mail").textContent = SITE.email; $("mail").href = "mailto:" + SITE.email;
+// The bubble takes turns between the lines in SITE.tape.hint
+{ const h = document.querySelector(".hint");
+  const lines = SITE.tape.hint; let i = 0; h.textContent = lines[0] || ""; h.hidden = !lines.length;
+  if (lines.length > 1) setInterval(() => { h.classList.add("swap"); setTimeout(() => { h.textContent = lines[i = (i + 1) % lines.length]; h.classList.remove("swap"); }, 260); }, 15000);
+}
+const looks = [["#ffc928","#12110e","50%","56%","22%"],["#f2ecde","#e2452f","0","-8%","30%"],["#e2452f","#f2ecde","50% 50% 0 0","22%","18%"],["#2b2820","#ffc928","0 100% 0 0","0","-6%"]];   // shown while a project has no picture
+SITE.work.forEach((w, i) => {
+  const a = document.createElement(w.video || w.url ? "a" : "div"); a.className = "tile"; if (w.video || w.url) a.href = w.video || w.url;
+  if (w.video) { a.setAttribute("aria-label", "Play " + w.title); a.onclick = e => { e.preventDefault(); watch(w); }; }
+  const [c1, c2, r, x, y] = looks[i % looks.length];
+  const img = document.createElement("div"); img.className = "img" + (w.image ? " has" : "");
+  Object.entries({c1, c2, r, x, y}).forEach(([k, v]) => img.style.setProperty("--" + k, v));
+  if (w.image) { const im = new Image(); im.src = w.image; im.alt = w.title; im.loading = "lazy"; img.append(im); }
+  if (w.video) { const b = document.createElement("span"); b.className = "play"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg>'; img.append(b); }
+  const h = document.createElement("h3"), p = document.createElement("p"); h.textContent = w.title; p.textContent = w.kind;
+  a.append(img, h, p); $("grid").append(a);
+});
+
+/* ── Player for the projects ── */
+function watch(w) {
+  const v = $("pvideo"); eject(); setSound(false);      // never two soundtracks at once
+  $("player").setAttribute("aria-label", w.title); v.poster = ""; v.src = w.video;
+  $("player").showModal(); sync(); v.play().catch(() => {});
+}
+$("player").addEventListener("close", () => { const v = $("pvideo"); v.pause(); v.removeAttribute("src"); v.load(); sync(); });
+$("player").onclick = e => { if (e.target === $("player")) $("player").close(); };   // a click beside the video closes it
+$("pclose").onclick = () => $("player").close();
+
+/* ── Top bar: Contact menu ── */
+const tbFill = (id, text, href) => { $(id).hidden = !text; $(id).querySelector("small").textContent = text; $(id).href = href; };
+tbFill("tbInsta", SITE.instagram && "@" + SITE.instagram, "https://www.instagram.com/" + SITE.instagram + "/");
+tbFill("tbLinked", SITE.linkedin && (SITE.linkedinName || SITE.linkedin), "https://www.linkedin.com/in/" + SITE.linkedin + "/");
+$("fInsta").hidden = !SITE.instagram; $("fInsta").href = $("tbInsta").href;
+$("fLinked").hidden = !SITE.linkedin; $("fLinked").href = $("tbLinked").href;
+tbFill("tbMail", SITE.email, "mailto:" + SITE.email);
+const tbBtns = [...document.querySelectorAll(".tb-bar button")], tbOpen = () => $("tbMenu").classList.contains("open");
+const tbSet = open => { $("tbMenu").classList.toggle("open", open); tbBtns.forEach(b => b.setAttribute("aria-expanded", open)); };
+tbBtns.forEach(b => b.onclick = () => tbSet(!tbOpen()));
+$("tbMenu").onclick = e => { if (e.target.closest("a")) tbSet(false); };
+document.addEventListener("pointerdown", e => { if (tbOpen() && !e.target.closest(".tb-menu,.tb-end")) tbSet(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && tbOpen()) { tbSet(false); tbBtns.find(b => b.offsetParent)?.focus(); } });
+
+/* ── TV ── */
+const DEMO_LEN = 9, video = $("video"), demo = $("demo"), noise = $("noise"), picture = $("picture");
+const tv = { on:false, ch:0, inView:false, touched:false, sound:false, lost:false, t:0, noiseUntil:0 };
+const now = () => performance.now();
+const cur = () => SITE.channels[tv.ch];
+
+SITE.channels.forEach((c, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = c.label;
+  b.onclick = () => tune(i, i - tv.ch); $("chs").append(b);
+});
+
+function tune(i, step) {
+  tv.ch = i; tv.t = 0; tv.lost = false; tv.noiseUntil = now() + 380;
+  const c = cur(), real = !!c.src;
+  video.pause(); video.hidden = !real; demo.hidden = real;
+  if (real) { video.poster = c.poster || ""; video.src = c.src; } else { video.removeAttribute("src"); video.load(); }
+  [...$("chs").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  $("chno").textContent = "CH " + String(i + 1).padStart(2, "0"); $("chtitle").textContent = c.title.toUpperCase();
+  $("sound").disabled = !real; $("sound").title = real ? "Reel sound" : "The demo animation has no sound";
+  if (!real) setSound(false);
+  if (step && !tv.on) { tv.touched = true; power(true); } else sync();
+}
+function power(on) {
+  tv.on = on; picture.className = "picture " + (on ? "on" : "off");
+  $("power").setAttribute("aria-pressed", on);
+  $("screen").setAttribute("aria-label", on ? "Watch full screen" : "Turn the TV on");
+  if (!on) setSound(false);
+  sync();
+}
+function setSound(on) {
+  tv.sound = on; video.muted = !on;
+  $("sound").setAttribute("aria-pressed", on);
+  $("soundicon").setAttribute("d", on ? "M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" : "M17 9.5l5 5M22 9.5l-5 5");
+  if (on) eject();                       // never two soundtracks at once
+}
+let raf = 0, last = 0;
+function sync() {                        // run only while the TV is on and visible
+  const run = tv.on && (tv.inView || document.fullscreenElement) && !document.hidden && !$("player").open;
+  if (run) { if (cur().src && !tv.lost) video.play().catch(() => {}); if (!raf) { last = now(); raf = requestAnimationFrame(tick); } }
+  else { video.pause(); cancelAnimationFrame(raf); raf = 0; }
+}
+const two = n => String(n).padStart(2, "0");
+function tick(ts) {
+  raf = requestAnimationFrame(tick);
+  const c = cur(), fps = c.fps || 24; let t, len;
+  if (c.src) { t = video.currentTime; len = video.duration || 0; }
+  else { tv.t = (tv.t + Math.min(.1, Math.max(0, ts - last) / 1000)) % DEMO_LEN; t = tv.t; len = DEMO_LEN; draw(c.demo, t); }
+  last = ts;
+  const f = Math.floor(t * fps);
+  $("tc").textContent = tv.lost ? "--:--:--:--" : [t / 3600, t / 60 % 60, t % 60].map(n => two(Math.floor(n))).join(":") + ":" + two(f % fps);
+  $("frames").textContent = tv.lost ? "NO SIGNAL" : `FRAME ${String(f).padStart(4, "0")} / ${Math.floor(len * fps)}`;
+  $("bar").style.transform = `scaleX(${len ? t / len : 0})`;
+  const snow = tv.lost || (ts < tv.noiseUntil && !calm);
+  noise.classList.toggle("show", snow); noise.style.opacity = snow && tv.lost ? .55 : "";
+  if (snow) hiss();
+}
+const nx = noise.getContext("2d"), nd = nx.createImageData(160, 120), n32 = new Uint32Array(nd.data.buffer);
+function hiss() { for (let i = 0; i < n32.length; i++) { const v = Math.random() * 220 | 0; n32[i] = 0xff000000 | v << 16 | v << 8 | v; } nx.putImageData(nd, 0, 0); }
+
+video.addEventListener("error", () => { if (cur().src) { tv.lost = true; console.warn("Could not load " + cur().src); } });
+$("full").onclick = () => { if (!tv.on) { tv.touched = true; power(true); } $("screen").click(); };
+$("power").onclick = () => { tv.touched = true; power(!tv.on); };
+$("sound").onclick = () => { if (!tv.on) { tv.touched = true; power(true); } setSound(!tv.sound); };
+$("screen").onclick = () => {
+  if (!tv.on) { tv.touched = true; return power(true); }
+  if (document.fullscreenElement) return document.exitFullscreen();
+  const s = $("screen");
+  if (s.requestFullscreen) s.requestFullscreen().catch(() => {});
+  else if (cur().src && video.webkitEnterFullscreen) video.webkitEnterFullscreen();   // iPhone
+};
+document.addEventListener("fullscreenchange", sync);
+document.addEventListener("visibilitychange", sync);
+new IntersectionObserver(([e]) => {
+  tv.inView = e.isIntersecting;
+  if (tv.inView && !tv.on && !tv.touched && !calm) power(true); else sync();
+}, { threshold: .35 }).observe($("screen"));
+
+/* Demo animations, used by channels without a video: "torus", anything else shows the shapes */
+const g = demo.getContext("2d"), W = 960, H = 540, TAU = Math.PI * 2;
+const ease = x => (x = Math.min(1, Math.max(0, x))) < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+function draw(kind, t) {
+  if (kind === "torus") {
+    g.fillStyle = "#12110e"; g.fillRect(0, 0, W, H);
+    const a = t / DEMO_LEN * TAU, pts = [];
+    for (let i = 0; i < 44; i++) for (let j = 0; j < 16; j++) {
+      const u = i / 44 * TAU, v = j / 16 * TAU + a * 2, r = 150 + 66 * Math.cos(v);
+      let x = r * Math.cos(u), y = r * Math.sin(u), z = 66 * Math.sin(v);
+      [y, z] = [y * Math.cos(1 + a) - z * Math.sin(1 + a), y * Math.sin(1 + a) + z * Math.cos(1 + a)];
+      [x, z] = [x * Math.cos(a) + z * Math.sin(a), z * Math.cos(a) - x * Math.sin(a)];
+      pts.push([x, y, z, j]);
+    }
+    pts.sort((p, q) => p[2] - q[2]).forEach(([x, y, z, j]) => {
+      const k = 620 / (620 - z); g.globalAlpha = .3 + .7 * (z + 216) / 432;
+      g.fillStyle = ["#e8222e", "#ffc928", "#f2ecde", "#e8222e"][j >> 2];
+      g.beginPath(); g.arc(W / 2 + x * k, H / 2 + y * k, 8 * k, 0, TAU); g.fill();
+    }); g.globalAlpha = 1;
+  } else {
+    const c = Math.floor(t / 3), p = (t % 3) / 3, pal = [["#f2ecde","#e8222e","#12110e"],["#e8222e","#ffc928","#12110e"],["#ffc928","#12110e","#e8222e"]];
+    g.fillStyle = pal[c][0]; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < 3; y++) for (let x = 0; x < 6; x++) {
+      const k = ease(p * 2.2 - (x + y) * .09), cx = 120 + x * 144, cy = 126 + y * 144;
+      g.save(); g.translate(cx, cy); g.rotate(k * Math.PI / 2 * ((x + y) % 2 ? 1 : -1)); g.scale(k, k);
+      g.fillStyle = pal[c][1 + (x * 2 + y + c) % 2]; g.beginPath();
+      const m = (x + y + c) % 3;
+      if (m === 0) g.arc(0, 0, 62, 0, TAU); else if (m === 1) g.roundRect(-62, -62, 124, 124, [0, 124, 0, 0]); else { g.arc(0, -62, 62, 0, Math.PI); g.arc(0, 0, 62, 0, Math.PI); }
+      g.fill(); g.restore();
+    }
+    const wipe = ease((p - .8) / .2);          // iris into the next scene
+    if (wipe) { g.fillStyle = pal[(c + 1) % 3][0]; g.beginPath(); g.arc(W / 2, H / 2, wipe * 560, 0, TAU); g.fill(); }
+  }
+}
+
+/* ── Character with headphones ── */
+const guy = document.querySelector(".guy");
+let inserted = false, startTimer = 0;
+const file = Object.assign(new Audio(SITE.tape.src), { loop: true, preload: "none", volume: SITE.tape.volume });
+const click = Object.assign(new Audio("media/headphones-click.wav"), { preload: "none" });   // the sound when the headphones land
+const wake = Object.assign(new Audio("data:audio/wav;base64,UklGRmYfAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUIfAAAA" + "A".repeat(10668)), { loop: true });   // half a second of silence: wakes the speakers while the headphones fall, so the song starts on time
+let stopTimer = 0;
+/* Keeps the dance in time with the song. The dance is lined up once, before he starts moving; after that it only runs a touch
+   faster or slower until it fits again, so he never jumps. All moves repeat within 2.4 seconds, four beats */
+const moves = () => document.getAnimations().filter(a => /^g-(?!float)/.test(a.animationName));
+const onBeat = first => { if (file.paused) return; const now = file.currentTime * 1000;
+  moves().forEach(a => { if (first === true) return a.currentTime = now;
+    const off = ((now - a.currentTime) % 2400 + 3600) % 2400 - 1200;
+    a.updatePlaybackRate(Math.abs(off) > 12 ? 1 + Math.max(-.3, Math.min(.3, off / 900)) : 1); }); };
+file.ontimeupdate = onBeat;
+const songMoves = () => new Promise(done => { const look = () => file.currentTime > .03 || !inserted ? done() : requestAnimationFrame(look); look(); });   // the sound starts a little late
+function insert() {
+  inserted = true; clearTimeout(stopTimer); guy.setAttribute("aria-pressed", true); guy.setAttribute("aria-label", "Take the headphones off and stop the music");
+  setSound(false);
+  file.load(); click.load(); wake.play().catch(() => {});
+  startTimer = setTimeout(async () => {
+    clunk();
+    try { await file.play(); await songMoves(); wake.pause();
+      if (inserted) { guy.classList.add("playing"); onBeat(true); guy.classList.add("dancing"); } else file.pause(); }
+    catch (e) { if (!inserted) return; console.warn("Could not play the song", e); eject(); }
+  }, 480);
+}
+function eject() {
+  if (!inserted) return;
+  inserted = false; clearTimeout(startTimer); clunk();
+  file.pause(); wake.pause();
+  guy.classList.remove("dancing"); stopTimer = setTimeout(() => guy.classList.remove("playing"), 700);   // he winds down first
+  guy.setAttribute("aria-pressed", false); guy.setAttribute("aria-label", "Put the headphones on and play music");
+}
+guy.onclick = () => inserted ? eject() : insert();
+
+function clunk() { click.currentTime = 0; click.play().catch(() => {}); }
+
+setSound(false); tune(0, 0);
+
+/* ── SUPER POWERS (skills) ── */
+{
+const TITLE  = ["SUPER","POWERS"];
+const SKILLS = ["Gen AI","Video Editing","Motion Graphics","AI Workflows","Ad Filmmaking","Color Grading"];
+// Card positions, % of the title, the same on every screen
+const SPOTS  = [[52,47],[42.5,5.5],[3,47],[69,93],[31,93],[96,47]];
+/* The letters are a picture, so visitors' phones do not have to draw them: media/super-powers.webp, and a small one for phones.
+   To change the words, colour or shape, run the recipe: portfolio-tests/tools/make-letters.mjs */
+const stage = $("sp-stage"); stage.setAttribute("aria-label", TITLE.join(" ") + ": " + SKILLS.join(", "));
+SKILLS.forEach((t,i) => { const e = document.createElement("span"); e.className = "sp-pill"; e.textContent = t; e.style.cssText = `--x:${SPOTS[i][0]}%;--y:${SPOTS[i][1]}%;--i:${i}`; stage.append(e); });
+// The cards only float while the section is on screen
+new IntersectionObserver(([e]) => stage.classList.toggle("resting", !e.isIntersecting)).observe(stage.parentElement);
+
+/* ── Static wall of the software used, behind the title ── */
+const APPS = {
+  premiere: `<rect width="200" height="200" rx="44" fill="#00005b"/><text x="100" y="137" text-anchor="middle" font-size="108" fill="#9999ff">Pr</text>`,
+  aftereffects: `<rect width="200" height="200" rx="44" fill="#00005b"/><text x="100" y="137" text-anchor="middle" font-size="108" fill="#9999ff">Ae</text>`,
+  resolve: `<rect width="200" height="200" rx="44" fill="url(#sp-dr)"/><rect x="9" y="9" width="182" height="182" rx="37" fill="#22344a"/><path d="M100 98C88 84 74 74 74 56a26 26 0 0 1 52 0c0 18-14 28-26 42z" fill="#19c8f5"/><path d="M100 98C88 84 74 74 74 56a26 26 0 0 1 52 0c0 18-14 28-26 42z" fill="#d3df2c" transform="rotate(-120 100 104)"/><path d="M100 98C88 84 74 74 74 56a26 26 0 0 1 52 0c0 18-14 28-26 42z" fill="#f7504c" transform="rotate(120 100 104)"/>`,
+  claude: `<rect width="200" height="200" rx="44" fill="#f3efe6"/><path transform="translate(34 34) scale(5.5)" fill="#d97757" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/>`,
+  kling: `<rect width="200" height="200" rx="44" fill="#0b0b10"/><g transform="translate(34 34) scale(5.5)"><path fill="url(#sp-k0)" d="M5.412 13.775A23.193 23.193 0 017.41 9.32c3.17-5.492 7.795-8.757 10.33-7.294C12.038-1.266 4.598.944 1.122 6.964A13.378 13.378 0 00.085 9.22c-.259.739.092 1.534.77 1.926l4.557 2.63z"/><path fill="url(#sp-k1)" d="M18.588 10.164a23.188 23.188 0 01-1.999 4.455c-3.17 5.492-7.795 8.758-10.33 7.294 5.703 3.293 13.143 1.082 16.619-4.938a13.392 13.392 0 001.037-2.255c.259-.738-.092-1.534-.77-1.925l-4.557-2.63z"/><path fill="url(#sp-k2)" d="M16.59 14.62c3.17-5.492 3.686-11.13 1.15-12.594C15.207.563 10.582 3.83 7.41 9.32c2.074-3.59 5.809-5.315 8.344-3.852 2.534 1.464 2.908 5.56.835 9.151z"/><path fill="url(#sp-k3)" d="M7.41 9.32c-3.17 5.492-3.686 11.13-1.15 12.593 2.534 1.464 7.159-1.802 10.33-7.294-2.074 3.591-5.809 5.316-8.344 3.852-2.534-1.463-2.908-5.56-.835-9.15z"/></g>`,
+  flow: `<rect width="200" height="200" rx="44" fill="#000"/><rect x="62" y="44" width="106" height="112" rx="14" fill="url(#sp-fl)" filter="url(#sp-glow)"/><path d="M46 47 146 72v56L46 153a14 14 0 0 1-14-14V61a14 14 0 0 1 14-14z" fill="#fff" filter="url(#sp-edge)"/>`,
+};
+const DEFS = `<defs>
+<linearGradient id="sp-dr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35d0b0"/><stop offset=".3" stop-color="#3a9be0"/><stop offset=".6" stop-color="#e2c04a"/><stop offset="1" stop-color="#f0544e"/></linearGradient>
+<radialGradient id="sp-k0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(7.47772 -12.51022 17.14368 10.24728 5.173 13.637)"><stop offset=".095" stop-color="#FFF959"/><stop offset=".326" stop-color="#0DF35E"/><stop offset=".64" stop-color="#0BF2F9"/><stop offset="1" stop-color="#04A6F0"/></radialGradient>
+<radialGradient id="sp-k1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="rotate(120.868 6.491 10.491) scale(14.5747 19.9728)"><stop offset=".095" stop-color="#FFF959"/><stop offset=".326" stop-color="#0DF35E"/><stop offset=".64" stop-color="#0BF2F9"/><stop offset="1" stop-color="#04A6F0"/></radialGradient>
+<linearGradient id="sp-k2" gradientUnits="userSpaceOnUse" x1="15.578" x2="18.062" y1="1.798" y2="9.861"><stop stop-color="#003EFF"/><stop offset="1" stop-color="#0BFFE7"/></linearGradient>
+<linearGradient id="sp-k3" gradientUnits="userSpaceOnUse" x1="8.422" x2="5.938" y1="22.142" y2="14.079"><stop stop-color="#003EFF"/><stop offset="1" stop-color="#0BFFE7"/></linearGradient>
+<linearGradient id="sp-fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f8cff"/><stop offset=".42" stop-color="#25b98a"/><stop offset=".68" stop-color="#e3b32c"/><stop offset="1" stop-color="#e8633a"/></linearGradient>
+<filter id="sp-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter><filter id="sp-edge"><feGaussianBlur stdDeviation="1.6"/></filter></defs>`;
+/* ICONS: change them here. Every icon has a fixed spot, measured from the title, the same on every screen.
+   Names: pr Premiere Pro, ae After Effects, dr DaVinci Resolve, kl Kling, cl Claude, fl Google Flow. "" is an empty spot.
+   A new app: add its drawing to APPS, give it a short name here, and put that name in a spot.
+   RULE: the same icon never touches itself, not even diagonally. */
+const pr="premiere", ae="aftereffects", dr="resolve", kl="kling", cl="claude", fl="flow";
+//               left  middle  right
+const ABOVE  = [ pr,   ae,     dr ];     // the three main ones, always above the title
+const BEHIND = [ dr,   "",     kl ];     // mostly hidden by the letters
+const BELOW  = [ kl,   cl,     fl ];     // always below the title
+// Beside the title: one column per line, from the title outwards, each from top to bottom. Wider screens show more of them.
+const LEFT_SIDE  = [ [kl,fl,ae,dr], [dr,kl,cl], [fl,cl,fl,kl], [kl,dr,cl], [cl,fl,kl,dr] ];
+const RIGHT_SIDE = [ [fl,cl,pr,dr], [kl,dr,cl], [fl,cl,kl,fl], [dr,fl,cl], [kl,cl,dr,fl] ];
+const STEP = 245;   // distance between icons both ways (an icon is 200 wide, the title about 845)
+{
+  const column = (list,col) => list.map((n,k) => {
+    if (!n) return "";
+    const x = col*STEP, y = 85 + (k-(list.length-1)/2)*STEP, a = Math.max(-7.7,Math.min(7.7,x/-128.5));   // tilts slightly towards the title
+    return `<g transform="translate(${500+x} ${y-100*Math.tan(a*Math.PI/180)}) skewY(${a})">${APPS[n]}</g>`;
+  }).join("");
+  const tiles = [0,1,2].map(i => column([ABOVE[i],BEHIND[i],BELOW[i]], i-1)).join("")
+    + LEFT_SIDE.map((c,i) => column(c,-2-i)).join("") + RIGHT_SIDE.map((c,i) => column(c,2+i)).join("");
+  // The frame is the viewBox on the sp-wall drawing: always as high as the section and centred on the title. Nothing to recalculate when the window changes
+  $("sp-wall").innerHTML = DEFS + `<g filter="url(#x-glow)" font-family="Instrument Sans,Arial,sans-serif" font-weight="700" letter-spacing="-4">${tiles}</g>`;
+}
+
+}
+</script>
+<script>
+{
+/* One continuous grid: every dark section starts its lines where the one above stopped */
+const lineUp=()=>{const r=document.querySelector(".reel"),top=r.offsetTop;document.querySelectorAll(".skills,.brands,.work").forEach(s=>s.style.backgroundPositionY=-((s.offsetTop-top)%48)+"px, 0px")};
+lineUp();new ResizeObserver(lineUp).observe(document.querySelector("main"));
+
+/* ── Brands on my timeline ── */
+const bar=document.getElementById("brBar"),track=document.getElementById("brTrack"),list=(SITE.brands||[]).filter(b=>!b.placeholder||location.protocol==="file:");
+document.getElementById("brands").hidden=!list.length;
+const shapes=["circle(50%)","polygon(50% 0,100% 100%,0 100%)","inset(8% round 28%)","polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)","polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)","polygon(0 0,100% 0,100% 100%)","polygon(50% 0,100% 50%,50% 100%,0 50%)","ellipse(50% 30%)"];
+const makeSet=copy=>{const ul=document.createElement("ul");ul.className="br-set";if(copy){ul.setAttribute("aria-hidden","true")}
+ list.forEach((b,i)=>{const li=document.createElement("li"),e=document.createElement(b.url?"a":"span");e.className="br-item";e.style.setProperty("--tint",["var(--yellow)","#f2ecde","#e8222e"][i%3]);if(b.size)e.style.setProperty("--size",b.size);if(b.url){e.href=b.url;e.target="_blank";e.rel="noopener";e.draggable=false;if(copy)e.tabIndex=-1}
+  if(b.logo){const m=new Image();m.src=b.logo;m.alt=copy?"":b.name;m.draggable=false;m.onload=measure;e.append(m)}else{const s=document.createElement("i");s.style.clipPath=shapes[i%shapes.length];e.append(s,b.name)}
+  li.append(e);ul.append(li)});return ul};
+let w=1,x=0,v=0,last=0,raf=0,held=false,px=0,pt=0,moved=0;
+const DRIFT=calm?0:-38;   /* pixels a second, minus is to the left */
+function measure(){const first=track.firstChild;if(!first)return;w=first.offsetWidth||1;const need=Math.ceil(innerWidth/w)+1;while(track.children.length<need)track.append(makeSet(true))}
+const show=()=>{x=((x%w)-w)%w;track.style.transform="translate3d("+x+"px,0,0)"};
+const step=t=>{raf=requestAnimationFrame(step);const d=Math.min(.05,(t-last)/1000);last=t;if(held)return;v+=(DRIFT-v)*(1-Math.exp(-d*1.7));x+=v*d;show()};
+track.append(makeSet(false));measure();show();addEventListener("resize",()=>{measure();show()});document.fonts.ready.then(()=>{measure();show()});
+new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){last=performance.now();raf=requestAnimationFrame(step)}}).observe(bar);
+bar.addEventListener("pointerdown",e=>{if(e.button)return;held=true;moved=0;px=e.clientX;pt=e.timeStamp;v=0});
+addEventListener("pointermove",e=>{if(!held)return;const dx=e.clientX-px,dt=Math.max(1,e.timeStamp-pt);if(!dx)return;moved+=Math.abs(dx);if(moved>5&&!bar.classList.contains("held")){bar.classList.add("held");try{bar.setPointerCapture(e.pointerId)}catch{}}
+ x+=dx;v=v*.6+dx/dt*1000*.4;px=e.clientX;pt=e.timeStamp;show()});
+const drop=e=>{if(!held)return;held=false;bar.classList.remove("held");if(e.timeStamp-pt>90)v=0;v=Math.max(-3200,Math.min(3200,v))};
+addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+bar.addEventListener("click",e=>{if(moved>5){e.preventDefault();e.stopPropagation()}},true);
+bar.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();x-=e.deltaX;show()},{passive:false});
+}
+</script>
+<script>
+/* Selection box around the name, and the torn paper edge */
+{const R=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const q=s=>document.querySelector(s);
+for(const [x,y] of [[0,0],[50,0],[100,0],[0,50],[100,50],[0,100],[50,100],[100,100]])q('.hero h1').insertAdjacentHTML('beforeend','<span class="x-h" style="left:'+x+'%;top:'+y+'%"></span>');
+/* Torn paper. The canvas carries the paper (same texture and grid as the name section) down over the black */
+const SHAPE=[[0,0.5],[0.03,0.59],[0.06,0.54],[0.1,0.68],[0.14,0.75],[0.18,0.7],[0.23,0.82],[0.27,0.76],[0.32,0.66],[0.37,0.71],[0.42,0.6],[0.46,0.64],[0.51,0.75],[0.55,0.71],[0.6,0.82],[0.64,0.86],[0.68,0.97],[0.72,0.95],[0.76,0.78],[0.82,0.61],[0.88,0.45],[0.92,0.39],[0.95,0.42],[0.975,0.23],[1,0.06]];
+q('.reel').insertAdjacentHTML('beforebegin','<div class="x-tear" aria-hidden="true"><canvas></canvas></div>');
+const cv=q('.x-tear canvas'), paper=new Image(); let lastW=0;
+const curve=u=>{let i=1;while(i<SHAPE.length-1&&SHAPE[i][0]<u)i++;const P=k=>SHAPE[Math.max(0,Math.min(SHAPE.length-1,k))],[x0,y0]=P(i-1),[x1,y1]=P(i),t=(u-x0)/(x1-x0),m=(k)=>{const a=P(k-1),b=P(k+1);return(b[1]-a[1])/(b[0]-a[0])*(x1-x0)*.7};
+ return(2*t**3-3*t*t+1)*y0+(t**3-2*t*t+t)*m(i-1)+(-2*t**3+3*t*t)*y1+(t**3-t*t)*m(i)};
+const noise=seed=>{const r=R(seed),v=Array.from({length:4096},()=>r()*2-1);return x=>{const i=Math.floor(x),f=x-i,k=f*f*(3-2*f);return v[i&4095]*(1-k)+v[i+1&4095]*k}};
+function drawTear(){
+ const W=q('.hero').clientWidth,H=q('.hero').offsetHeight,A=-parseFloat(getComputedStyle(q('.reel')).marginTop),D=Math.min(2,Math.max(1,devicePixelRatio)),h=Math.ceil(A)+10,g=cv.getContext('2d'),top=H-A;
+ cv.width=W*D;cv.height=h*D;cv.style.width=W+'px';cv.style.height=h+'px';g.scale(D,D);
+ const n1=noise(5),n2=noise(8),n3=noise(13),n4=noise(21),n5=noise(34),k=Math.min(1,.55+W/2600),step=1/D,E=[];
+ for(let x=0;x<=W;x+=step){const wild=.35+.65*Math.max(0,n4(x/70)+.35);          // some stretches fray, others tear clean
+  const c=curve(x/W)*(A-4),steep=Math.min(2.6,Math.hypot(1,(curve(Math.min(1,(x+4)/W))*(A-4)-c)/4));   // rough on the steep parts too
+  E.push(Math.max(1,Math.min(h-1,c+steep*k*(n1(x/38)*3.4+n2(x/11)*2*wild)+steep*(n3(x/3.2)*1.5*wild+n5(x*1.1)*.9*wild))))}
+ const at=x=>E[Math.min(E.length-1,Math.round(x/step))];
+ // paper, texture and grid, lined up with the section above
+ g.beginPath();g.moveTo(0,0);E.forEach((y,i)=>g.lineTo(i*step,y));g.lineTo(W,0);g.closePath();g.save();g.clip();
+ g.fillStyle='#e3e2de';g.fillRect(0,0,W,h);
+ if(paper.naturalWidth){const pw=900,ph=pw*paper.naturalHeight/paper.naturalWidth;let x0=(W-pw)/2;while(x0>0)x0-=pw;for(let y=-(top%ph);y<h;y+=ph)for(let x=x0;x<W;x+=pw)g.drawImage(paper,x,y,pw,ph)}
+ g.fillStyle='rgba(20,20,20,.11)';for(let y=Math.ceil(top/48)*48-top;y<h;y+=48)g.fillRect(0,y,W,1);for(let x=W/2%48;x<W;x+=48)g.fillRect(x,0,1,h);
+ g.restore();
+}
+paper.onload=drawTear;paper.src='media/paper-light.jpg';drawTear();document.fonts.ready.then(drawTear);
+new ResizeObserver(()=>{const k=q('.hero').clientWidth+'/'+q('.hero').offsetHeight;if(k!==lastW){lastW=k;drawTear()}}).observe(q('.hero'));
+new ResizeObserver(()=>q(".reel").style.setProperty("--pitch-w",q(".pitch").getBoundingClientRect().width+"px")).observe(q(".pitch"));
+}
+</script>
+</body>
+</html>
